@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Imkerei-Protokoll (voelker.json)",
+  "type": "object",
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "letzte_aktualisierung": { "type": "string" },
+        "imkerei": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "inhaber": { "type": "string" },
+            "registriernummer": { "type": "string" },
+            "hauptstandort": { "type": "string" },
+            "beutensystem": { "type": "string" }
+          }
+        },
+        "tara": {
+          "type": "object",
+          "properties": {
+            "zarge_mit_raehmchen": { "type": "number" },
+            "eine_zarge_mit_boden_deckel": { "type": "number" },
+            "zwei_zargen_mit_boden_deckel": { "type": "number" },
+            "drei_zargen_mit_boden_deckel": { "type": "number" }
+          }
+        },
+        "honigernte_jahr": { "type": "string" },
+        "qualitaetshinweis": { "type": "string" }
+      }
+    }
+  },
+  "additionalProperties": {
+    "type": "object",
+    "required": ["volk_id", "name", "logs"],
+    "properties": {
+      "volk_id": { "type": "string" },
+      "name": { "type": "string" },
+      "standort": { "type": "string" },
+      "rasse": { "type": "string" },
+      "königin_gezeichnet": { "type": "string" },
+      "königin_jahr": { "type": "string" },
+      "konfiguration": { "type": "string" },
+      "letzte_varroa_behandlung": { "type": "string" },
+      "letzte_fütterung": { "type": "string" },
+      "besondere_hinweise": { "type": "string" },
+      "logs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["timestamp", "aktion", "details"],
+          "properties": {
+            "timestamp": { "type": "string" },
+            "aktion": { "type": "string" },
+            "menge": { "type": "string" },
+            "details": { "type": "string" },
+            "quelle": {
+              "type": "string",
+              "description": "Optional: sprachnachricht, foto, manuell"
+            },
+            "arzneimittel": {
+              "type": "object",
+              "description": "Pflichtobjekt bei Arzneimittel-/Varroa-Behandlungen für das TAMG-Bestandsbuch",
+              "properties": {
+                "mittel": { "type": "string" },
+                "charge": { "type": "string" },
+                "menge": { "type": "string" },
+                "anwendung": { "type": "string" },
+                "wartezeit": { "type": "string" },
+                "anwender": { "type": "string" },
+                "zeitraum_ende": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
