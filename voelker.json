@@ -1,196 +1,935 @@
 {
   "1": {
     "volk_id": "1",
-    "name": "Roter Stock (Demo)",
-    "standort": "Muster-Stand Obstwiese",
+    "name": "Roter Stock",
+    "standort": "Garagen-Dach, Ludwigsfelde",
     "rasse": "Carnica",
-    "königin_gezeichnet": "2025-05 (Blau)",
-    "königin_jahr": "2025",
-    "konfiguration": "1 Brutraum + Leerzarge",
-    "letzte_varroa_behandlung": "2026-09-05",
-    "letzte_fütterung": "2026-09-28",
-    "besondere_hinweise": "Ruhiges Wirtschaftsvolk (fiktive Beispieldaten)",
+    "königin_gezeichnet": "2025-05",
+    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_fütterung": "2026-10-04",
+    "besondere_hinweise": "",
     "logs": [
       {
-        "timestamp": "2026-04-18T11:15:00+02:00",
-        "aktion": "kontrolle",
+        "timestamp": "2026-04-16T15:31:40.055766+00:00",
+        "aktion": "kontrollieren",
         "menge": "",
-        "quelle": "sprachnachricht",
-        "details": "Auswinterungskontrolle: 8 von 10 Wabengassen stark besetzt, Brutnest geschlossen, Stifte vorhanden (weiselrichtig). Zur Kirschblüte Honigraum aufgesetzt."
+        "details": "Visuelle Kontrolle Dach‑Beuten: Volk besetzt (unten rot?), Flugaktivität mäßig, Hitzeschutz prüfen."
       },
       {
-        "timestamp": "2026-05-14T16:30:00+02:00",
-        "aktion": "schwarmkontrolle",
-        "menge": "2 Brutwaben entnommen",
-        "quelle": "foto",
-        "details": "7-Tage-Kontrolle: 3 bestiftete Schwarmzellen gebrochen, 2 verdeckelte Brutwaben + 1 Futterwabe für Ableger (Volk 3) entnommen. Schwarmtrieb gedämpft."
-      },
-      {
-        "timestamp": "2026-07-18T14:00:00+02:00",
-        "aktion": "honigernte",
-        "menge": "14,5 kg (Wassergehalt 16,8 %)",
-        "quelle": "sprachnachricht",
-        "details": "Sommertracht geschleudert, Honigraum abgenommen und Volk auf 1 Brutraum eingeengt."
-      },
-      {
-        "timestamp": "2026-07-21T18:00:00+02:00",
+        "timestamp": "2026-04-16T15:34:00.166823+00:00",
         "aktion": "varroa_diagnose",
-        "menge": "18 Milben / 3 Tage (6,0/Tag)",
-        "quelle": "foto",
-        "details": "Öl-Windel nach 3 Tagen ausgezählt: 6,0 Milben/Tag – Schadschwelle (> 5/Tag) überschritten, Sommerbehandlung erforderlich."
+        "menge": "",
+        "details": "Windel sauber gemacht, beginne 3‑tägige Messung des Varroabefalls."
       },
       {
-        "timestamp": "2026-07-23T17:30:00+02:00",
+        "timestamp": "2026-04-16T15:37:07.902660+00:00",
+        "aktion": "wiegen",
+        "menge": "40 kg",
+        "details": "Gewichtsmessung roter Stock"
+      },
+      {
+        "timestamp": "2026-04-16T15:43:27.563741+00:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto‑Analyse: Volksstärke mittel, Brutbild lückenhaft (königinbedingt?), Brut gesund, keine Krankheitszeichen, Varroa‑Diagnose fortsetzen."
+      },
+      {
+        "timestamp": "2026-04-16T15:44:19.751312+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Brutraum zu 2/3 mit Wabengängen besetzt (ca. 8 von 12)"
+      },
+      {
+        "timestamp": "2026-04-17T07:25:26.516570+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Keine Fütterung nötig wegen Kirschblüte. Varroa‑Kontrolle in 2 Tagen (19.04.)."
+      },
+      {
+        "timestamp": "2026-04-19T14:24:03.572952",
+        "aktion": "varroa_diagnose",
+        "menge": "0",
+        "details": "Windelmessung nach 3 Tagen: 0 Milben. Kein Befall."
+      },
+      {
+        "timestamp": "2026-04-19T14:26:02.457921",
+        "aktion": "windel_analyse",
+        "menge": "",
+        "details": "Windel nach Varroa‑Kontrolle: Viele Hinweise auf Polleneintrag (gelbe/rote Krümel) und Bruttätigkeit (helle Wachsreste). Keine Milben, starke Sammelaktivität, Brutnest aktiv."
+      },
+      {
+        "timestamp": "2026-04-20T07:11:32.668Z",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 20.04.2026: Beute (rechter Stapel) rot‑rot‑grün, drei Zargen, auf Paletten auf Dach. Volk aktiv? Flugloch frei, kein Anflug im Bild. Dach nass (Regen). Zustand äußerlich intakt."
+      },
+      {
+        "timestamp": "2026-04-26T12:00:00+02:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Weiselrichtig (Königin stiftet). 2 Rähmchen (1x Futter, 1x Brut) für Ablegerbildung in Volk 3 entnommen. Zudem auf Schwarmtrieb geprüft: 2-3 Schwarmzellen gefunden. Schwarmtrieb sollte durch Ablegerbildung nun nachlassen."
+      },
+      {
+        "timestamp": "2026-04-30T09:59:00+02:00",
+        "aktion": "wiegen",
+        "menge": "39 kg",
+        "details": "Gewicht pro Stock sehr leicht."
+      },
+      {
+        "timestamp": "2026-04-30T10:00:00+02:00",
+        "aktion": "füttern & kontrollieren",
+        "menge": "2 kg Zuckerteig + zuckerbasierte Pollenergänzung",
+        "details": "Gewicht auf ca. 39 kg gesunken (-1 kg seit letzter Messung). Viele tote Bienen (auch kleine) in der vergangenen Woche, Bienen tragen diese aus. Akute Verhungerungsgefahr! Notfütterung mit 2 kg Zuckerteig und Api-Pollenersatz durchgeführt."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "planung",
+        "menge": "",
+        "details": "Drohnenbrut konnte nicht geschnitten werden (Bienen haben keine Baurahmen genutzt, Drohnenbrut ist in normalen Brutrahmen verteilt). Daher ist Varroa-Kontrolle besonders wichtig! Wahrscheinlich Milchsäurebehandlung in den nächsten 2 Wochen notwendig."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "todo",
+        "menge": "",
+        "details": "Regelmäßiges Wiegen vergessen, muss zwingend morgen nachgeholt werden."
+      },
+      {
+        "timestamp": "2026-05-01T12:45:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Varroawindel eingeschoben. Auszählen in 3 Tagen."
+      },
+      {
+        "timestamp": "2026-05-01T12:46:00+02:00",
+        "aktion": "wiegen",
+        "menge": "38 kg",
+        "details": "Gewichtsmessung heute."
+      },
+      {
+        "timestamp": "2026-05-01T12:47:00+02:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 01.05.: Bienen lagern massiv vor dem Flugloch (auf Palette) vor. An der weißen Hauswand sitzen ebenfalls einige Bienen. Ursache ist NICHT Hitze oder Schwarmstimmung, sondern das absichtlich verengte Flugloch zum Schutz vor Wespen. Das Nadelöhr führt zum Stau, schützt aber vor Räuberei."
+      },
+      {
+        "timestamp": "2026-05-01T13:00:00+02:00",
+        "aktion": "diagnose",
+        "menge": "",
+        "details": "Ursache für tote Bienen mit gestrecktem Rüssel geklärt: Es gab kaum Pollen im Brutraum und die Stöcke waren extrem leicht. Der Totenfall geht sehr wahrscheinlich auf akuten Hunger / Eiweißmangel zurück (keine Vergiftung). Die bereits durchgeführte Notfütterung mit Zuckerteig (Apifonda) und Pollenersatz war die goldrichtige Maßnahme."
+      },
+      {
+        "timestamp": "2026-05-04T06:55:36.597532+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "2. Windelkontrolle nach 3 Tagen: 0 Milben sichtbar. Ca. 10-12 tote Bienen (vermutlich Maikrankheit). Gemüll überwiegend dunkel (ältere Waben). Windel trocken, gute Belüftung. Keine Ameisen/Wachsmotten. Nächster Schritt: Öl-Windel für 3 Tage einlegen zur genaueren Zählung."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "schwarmzellen_brechen",
+        "menge": "",
+        "details": "Schwarmzellen gebrochen, um weiteres Schwärmen zu verhindern."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "drohnenbrut_schneiden",
+        "menge": "",
+        "details": "Drohnenbrut geschnitten (Varroa-Prophylaxe)."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "konfiguration",
+        "menge": "2 Bruträume + 1 Honigraum",
+        "details": "Volk auf 2 Bruträume und 1 Honigraum erweitert."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "wiegen",
+        "menge": "48 kg",
+        "details": "Gewichtsmessung. Zargen: 3 (2 BR + 1 HR). Netto ca. 22,6 kg."
+      },
+      {
+        "timestamp": "2026-05-30T17:14:56+02:00",
+        "aktion": "königin_vermerkt",
+        "menge": "",
+        "details": "Königin dokumentiert: Königin 2025."
+      },
+      {
+        "timestamp": "2026-06-11T19:48:03.824116+02:00",
+        "aktion": "wiegen",
+        "menge": "54 kg",
+        "details": "Reguläre Gewichtsmessung"
+      },
+      {
+        "timestamp": "2026-07-01T17:28:46.685767+02:00",
+        "aktion": "wiegen",
+        "menge": "58 kg",
+        "details": "Wiegen: 58 kg brutto (beide Seiten, je 29 kg pro Seite)"
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "honig_ernte",
+        "menge": "18 kg (gesamt aus 3 Völkern)",
+        "details": "Honig geerntet. Volk 1 (Roter Stock). Alle 3 Völker auf 1 Brutraum reduziert. Gewicht nach Ernte: 22.5 kg."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "konfiguration",
+        "menge": "1 Brutraum",
+        "details": "Volk auf 1 Brutraum reduziert (vorher 2 Bruträume + Honigraum). Nach Honigernte eingeengt."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "22.5 kg",
+        "details": "Gewichtsmessung nach Honigernte und Einengung auf 1 Brutraum: 22.5 kg."
+      },
+      {
+        "timestamp": "2026-07-23T16:00:00+02:00",
         "aktion": "varroa_behandlung",
-        "menge": "120 ml",
-        "quelle": "sprachnachricht",
-        "details": "1. Sommerbehandlung gestartet: Ameisensäure 60 % ad us. vet. im Nassenheider Professional (kleiner Docht). Tagestemperatur 22 °C, kein Honigraum.",
-        "arzneimittel": {
-          "mittel": "Ameisensäure 60 % ad us. vet. (Serumwerk)",
-          "charge": "DEMO-2026-A01",
-          "menge": "120 ml",
-          "anwendung": "Nassenheider Professional (kleiner Docht)",
-          "wartezeit": "0 Tage (nach Honigernte, ohne Honigraum)",
-          "anwender": "Max Mustermann",
-          "zeitraum_ende": "2026-08-04"
-        }
+        "menge": "120 ml Ameisensäure (60%)",
+        "details": "Varroa-Behandlung mit Nassenheider-Verdunster gestartet. 120 ml Ameisensäure (60%) in den Verdunster gegeben. Behandlung läuft."
       },
       {
-        "timestamp": "2026-08-04T18:10:00+02:00",
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "25 kg",
+        "details": "Gewicht heute: 25 kg (1 Brutraum). Nach Honigernte eingeengt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "20 Milben",
+        "details": "Einschub während AS-Behandlung eingelegt (suboptimal). Ausgezählt: 20 Milben. Im Kontext der laufenden Behandlung unbedenklich."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "behandlung",
+        "menge": "+125 ml AS nachgefüllt",
+        "details": "125 ml Ameisensäure waren verdampft. Nachgefüllt. Kleinster Verdampfer aufgesetzt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "beobachtung",
+        "menge": "",
+        "details": "Bienenbart am äußeren Rand (Sammeln tagsüber). Zusätzliche Wassertränke aufgestellt."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
         "aktion": "varroa_ende",
         "menge": "",
-        "quelle": "sprachnachricht",
-        "details": "Verdunster entnommen, Brutnest intakt, Königin gesehen. Flugloch auf Daumenbreite gegen Wespen verengt."
+        "details": "Varroa-Behandlung (Ameisensäure 60%) beendet. Aufbau: 1 Brutraum mit Deckel (1 Zarge)."
       },
       {
-        "timestamp": "2026-09-05T17:00:00+02:00",
-        "aktion": "varroa_behandlung",
-        "menge": "100 ml",
-        "quelle": "sprachnachricht",
-        "details": "2. Sommerbehandlung zur Sicherheit nach Spätsommer-Reinvasion (Windel 2,3 Milben/Tag).",
-        "arzneimittel": {
-          "mittel": "Ameisensäure 60 % ad us. vet. (Serumwerk)",
-          "charge": "DEMO-2026-A01",
-          "menge": "100 ml",
-          "anwendung": "Nassenheider Professional (kleiner Docht)",
-          "wartezeit": "0 Tage (nach Honigernte, ohne Honigraum)",
-          "anwender": "Max Mustermann",
-          "zeitraum_ende": "2026-09-16"
-        }
-      },
-      {
-        "timestamp": "2026-09-28T18:45:00+02:00",
-        "aktion": "fuetterung",
-        "menge": "14 kg Futtersirup (gesamt)",
-        "quelle": "sprachnachricht",
-        "details": "Einfütterung abgeschlossen, Futterbehälter leer abgenommen."
-      },
-      {
-        "timestamp": "2026-09-28T18:50:00+02:00",
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
         "aktion": "wiegen",
-        "menge": "31,0 kg brutto / 14,5 kg netto",
-        "quelle": "sprachnachricht",
-        "details": "Kofferwaage halbseitig 15,5 kg × 2 = 31,0 kg brutto. Abzüglich Tara 16,5 kg (1 BR + Leerzarge) = 14,5 kg Netto (gut eingewintert)."
+        "menge": "20 kg brutto / 8.0 kg netto",
+        "details": "Brutto 20 kg (Hälfte gemessen ×2). 1 Zarge (Tara 12.0 kg) → Netto 8.0 kg."
+      },
+      {
+        "timestamp": "2026-08-02T19:23:43.556127+02:00",
+        "aktion": "fütterung",
+        "menge": "2 kg",
+        "details": "Anfütterung nach Varroa-Behandlung: 2 kg Apifonda (unten aufgeschnitten, direkt auf Oberträger unter Deckel, ohne Futterzarge)."
+      },
+      {
+        "timestamp": "2026-08-20T20:00",
+        "aktion": "wiegen",
+        "menge": "21 kg brutto / 9 kg netto",
+        "details": "Brutto 21 kg (Hälfte gemessen ×2, Rohwert 10.5 kg). 1 Zarge (Tara 12.0 kg) → Netto 9 kg."
+      },
+      {
+        "timestamp": "2026-08-20T20:15",
+        "aktion": "fütterung",
+        "menge": "1 kg",
+        "details": "1 Tüte Apifonda (1 kg) — mehr war nicht mehr vorrätig."
+      },
+      {
+        "timestamp": "2026-08-20T20:30",
+        "aktion": "doku",
+        "menge": "",
+        "details": "Nachgetragen (Nutzerangabe): Zugefüttert bei Varroa-Entnahme (02.08.) UND bei Behandlung (Start 23.07.) — jeweils 2 Tüten Apifonda (2 kg) pro Volk."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_kontrolle",
+        "menge": "2-3 Milben/Tag",
+        "details": "Varroa-Einschübe entnommen: pro Volk ca. 2-3 Milben pro Tag (niedriger Befall). Zählbretter entfernt."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "",
+        "details": "2. Varroa-Behandlung gestartet: Nassenheider-Verdunster (Ameisensäure). Aufbau: 1 Brutraum + 1 leere Zarge für den Verdunster."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "fütterung",
+        "menge": "",
+        "details": "Futterteig (weiße Beutel) auf den Waben als Reserve während der Ameisensäure-Behandlung (Volk hat zu wenig eingelagert)."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "wiegen",
+        "menge": "25.2 kg brutto / 8.7 kg netto",
+        "details": "Brutto 25.2 kg (Hälfte gemessen ×2, Rohwert 12.6 kg). Aufbau: 1 Brutraum (mit Rähmchen) + 1 LEERE Zarge (ohne Rähmchen, für Nassenheider) + Boden/Deckel. Tara 16,5 kg = 12,0 kg (1 Zarge mit Boden+Deckel) + 4,5 kg (leere Zarge, Schätzung, nicht gewogen). Nassenheider (~0,3 kg) nicht abgezogen. Netto 8.7 kg."
+      },
+      {
+        "timestamp": "2026-09-08T16:31:31.369256+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "8 Milben",
+        "details": "Varroa-Einschübe entnommen und ausgezählt: 8 Milben nach der 2. Ameisensäure-Behandlung (Start 22.08.)."
+      },
+      {
+        "timestamp": "2026-09-08T16:35:11.109873+00:00",
+        "aktion": "wiegen",
+        "menge": "22.4 kg brutto / 10.4 kg netto",
+        "details": "Brutto 22.4 kg (Rohwert 11.2 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 10.4 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 5.9 kg)."
+      },
+      {
+        "timestamp": "2026-09-17T15:39:25.817933+00:00",
+        "aktion": "wiegen",
+        "menge": "22.0 kg brutto / 10.0 kg netto",
+        "details": "Brutto 22.0 kg (Rohwert 11.0 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 10.0 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 5.5 kg). Auffütterung (flüssig) für 17.09. angekündigt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "fütterung",
+        "menge": "~9.3 kg",
+        "details": "Futterbehälter leer entnommen. Gesamtmenge von 28 kg Sirup (gleichmäßig auf alle 3 Völker verteilt, ca. 9,3 kg pro Volk) vollständig aufgefressen und abgenommen."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "konfiguration",
+        "menge": "1 BR + 1 leere Zarge",
+        "details": "Aufbau: 1 Brutzarge (unten) + Trenneinschub + 1 leere Zarge (oben). Flugloch zum Schutz gegen aktive Wespen und Räuberei auf Daumenbreite verengt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "wiegen",
+        "menge": "31.0 kg brutto / 14.5 kg netto",
+        "details": "Brutto 31.0 kg (Rohwert 15.5 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 14.5 kg. Reiner Futtervorrat ca. 12.0 kg (optimal eingewintert)."
       }
-    ]
+    ],
+    "königin_jahr": "2025",
+    "konfiguration": "1 Brutraum"
   },
   "2": {
     "volk_id": "2",
-    "name": "Grüner Stock (Demo)",
-    "standort": "Muster-Stand Obstwiese",
-    "rasse": "Carnica",
-    "königin_gezeichnet": "2026-06 (Weiß)",
-    "königin_jahr": "2026",
-    "konfiguration": "1 Brutraum",
-    "letzte_varroa_behandlung": "2026-07-23",
-    "letzte_fütterung": "2026-09-28",
-    "besondere_hinweise": "Junge Königin 2026, sehr brutfreudig (fiktive Beispieldaten)",
+    "name": "Grüner Stock",
+    "standort": "Garagen-Dach, Ludwigsfelde",
+    "rasse": "Buckfast",
+    "königin_gezeichnet": "2025-07",
+    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_fütterung": "2026-10-04",
+    "besondere_hinweise": "2x geschwärmt, 1x zurückgekommen",
     "logs": [
       {
-        "timestamp": "2026-07-23T17:40:00+02:00",
-        "aktion": "varroa_behandlung",
-        "menge": "120 ml",
-        "quelle": "sprachnachricht",
-        "details": "Sommerbehandlung parallel zu Volk 1 gestartet (Ameisensäure 60 % ad us. vet.).",
-        "arzneimittel": {
-          "mittel": "Ameisensäure 60 % ad us. vet. (Serumwerk)",
-          "charge": "DEMO-2026-A01",
-          "menge": "120 ml",
-          "anwendung": "Nassenheider Professional (kleiner Docht)",
-          "wartezeit": "0 Tage (nach Honigernte, ohne Honigraum)",
-          "anwender": "Max Mustermann",
-          "zeitraum_ende": "2026-08-04"
-        }
+        "timestamp": "2026-04-16T15:31:50.868888+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Visuelle Kontrolle Dach‑Beuten: Volk besetzt (unten grün?), Flugaktivität mäßig, Hitzeschutz prüfen."
       },
       {
-        "timestamp": "2026-09-28T19:00:00+02:00",
+        "timestamp": "2026-04-16T15:34:09.860278+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Windel sauber gemacht, beginne 3‑tägige Messung des Varroabefalls."
+      },
+      {
+        "timestamp": "2026-04-16T15:35:52.366522+00:00",
         "aktion": "wiegen",
-        "menge": "28,6 kg brutto / 16,6 kg netto",
-        "quelle": "sprachnachricht",
-        "details": "Kofferwaage 14,3 kg × 2 = 28,6 kg brutto. Tara 12,0 kg (1 Zarge) = 16,6 kg Netto. Sehr guter Wintervorrat."
+        "menge": "42 kg",
+        "details": "Gewichtsmessung grüner Stock"
+      },
+      {
+        "timestamp": "2026-04-16T15:44:26.776409+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Brutraum zu 2/3 mit Wabengängen besetzt (ca. 8 von 12)"
+      },
+      {
+        "timestamp": "2026-04-16T15:46:46.821622+00:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto‑Analyse: Volk schwach‑mittelstark, Brutbild sehr lückenhaft (schrotschüssig), Futtervorräte knapp, Varroa‑Diagnose dringend, Königin beobachten, evtl. einengen."
+      },
+      {
+        "timestamp": "2026-04-17T07:25:26.518729+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Keine Fütterung nötig wegen Kirschblüte. Varroa‑Kontrolle in 2 Tagen (19.04.)."
+      },
+      {
+        "timestamp": "2026-04-19T14:24:03.572952",
+        "aktion": "varroa_diagnose",
+        "menge": "0",
+        "details": "Windelmessung nach 3 Tagen: 0 Milben. Kein Befall."
+      },
+      {
+        "timestamp": "2026-04-19T14:27:04.698974",
+        "aktion": "windel_analyse",
+        "menge": "",
+        "details": "Windel nach Varroa‑Kontrolle: Viel Polleneintrag (gelbe/rote Krümel) und Bruttätigkeit (helle Wachsreste). Keine Milben, starke Sammelaktivität, Brutnest aktiv trotz vorheriger Schwächeanzeichen."
+      },
+      {
+        "timestamp": "2026-04-20T07:11:32.668Z",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 20.04.2026: Beute (mittlerer Stapel) grün‑rot‑grün, drei Zargen, auf Paletten auf Dach. Volk aktiv? Flugloch frei, kein Anflug im Bild. Dach nass (Regen). Zustand äußerlich intakt."
+      },
+      {
+        "timestamp": "2026-04-26T12:00:00+02:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Weiselrichtig (Königin stiftet). 2 Rähmchen (1x Futter, 1x jüngste Brut) für Ablegerbildung in Volk 3 entnommen. Zudem auf Schwarmtrieb geprüft: 2-3 Schwarmzellen gefunden. Schwarmtrieb sollte durch Ablegerbildung nun nachlassen."
+      },
+      {
+        "timestamp": "2026-04-30T09:59:00+02:00",
+        "aktion": "wiegen",
+        "menge": "39 kg",
+        "details": "Gewicht pro Stock sehr leicht."
+      },
+      {
+        "timestamp": "2026-04-30T10:00:00+02:00",
+        "aktion": "füttern & kontrollieren",
+        "menge": "2 kg Zuckerteig + zuckerbasierte Pollenergänzung",
+        "details": "Gewicht auf ca. 39 kg gesunken (-1 kg seit letzter Messung). Viele tote Bienen (auch kleine) in der vergangenen Woche, Bienen tragen diese aus. Akute Verhungerungsgefahr! Notfütterung mit 2 kg Zuckerteig und Api-Pollenersatz durchgeführt."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "planung",
+        "menge": "",
+        "details": "Drohnenbrut konnte nicht geschnitten werden (Bienen haben keine Baurahmen genutzt, Drohnenbrut ist in normalen Brutrahmen verteilt). Daher ist Varroa-Kontrolle besonders wichtig! Wahrscheinlich Milchsäurebehandlung in den nächsten 2 Wochen notwendig."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "todo",
+        "menge": "",
+        "details": "Regelmäßiges Wiegen vergessen, muss zwingend morgen nachgeholt werden."
+      },
+      {
+        "timestamp": "2026-05-01T12:45:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Varroawindel eingeschoben. Auszählen in 3 Tagen."
+      },
+      {
+        "timestamp": "2026-05-01T12:46:00+02:00",
+        "aktion": "wiegen",
+        "menge": "42 kg",
+        "details": "Gewichtsmessung heute."
+      },
+      {
+        "timestamp": "2026-05-01T12:47:00+02:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 01.05.: Bienen lagern massiv vor dem Flugloch (auf Palette) vor. An der weißen Hauswand sitzen ebenfalls einige Bienen. Ursache ist NICHT Hitze oder Schwarmstimmung, sondern das absichtlich verengte Flugloch zum Schutz vor Wespen. Das Nadelöhr führt zum Stau, schützt aber vor Räuberei."
+      },
+      {
+        "timestamp": "2026-05-01T13:00:00+02:00",
+        "aktion": "diagnose",
+        "menge": "",
+        "details": "Ursache für tote Bienen mit gestrecktem Rüssel geklärt: Es gab kaum Pollen im Brutraum und die Stöcke waren extrem leicht. Der Totenfall geht sehr wahrscheinlich auf akuten Hunger / Eiweißmangel zurück (keine Vergiftung). Die bereits durchgeführte Notfütterung mit Zuckerteig (Apifonda) und Pollenersatz war die goldrichtige Maßnahme."
+      },
+      {
+        "timestamp": "2026-05-04T06:55:44.017931+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "2. Windelkontrolle nach 3 Tagen: 5-8 Milben sichtbar. Ca. 25-30 tote Bienen (vermutlich Maikrankheit). Gemüll überwiegend dunkel. Windel trocken, gute Belüftung. Keine Ameisen/Wachsmotten. Nächster Schritt: Öl-Windel für 3 Tage einlegen zur genaueren Zählung."
+      },
+      {
+        "timestamp": "2026-05-23T12:00:00+02:00",
+        "aktion": "schwarm_abgang",
+        "menge": "1. Schwarm",
+        "details": "1. Schwarm abgegangen. Schwarm eingefangen und zur Verstärkung in Volk 3 (Gelb) gegeben."
+      },
+      {
+        "timestamp": "2026-05-29T14:00:00+02:00",
+        "aktion": "schwarm_abgang",
+        "menge": "2. Schwarm",
+        "details": "2. Schwarm abgegangen. Schwarm gefunden, Königin im Schwarm gesucht und gefunden. Bienen sind anschließend vollständig nach Grün zurückgeflogen."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "schwarmzellen_brechen",
+        "menge": "",
+        "details": "Schwarmzellen gebrochen, um weiteres Schwärmen zu verhindern."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "drohnenbrut_schneiden",
+        "menge": "",
+        "details": "Drohnenbrut geschnitten (Varroa-Prophylaxe)."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "konfiguration",
+        "menge": "2 Bruträume + 1 Honigraum",
+        "details": "Volk auf 2 Bruträume und 1 Honigraum erweitert."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "wiegen",
+        "menge": "44 kg",
+        "details": "Gewichtsmessung. Zargen: 3 (2 BR + 1 HR). Netto ca. 18,6 kg."
+      },
+      {
+        "timestamp": "2026-05-30T17:14:56+02:00",
+        "aktion": "königin_vermerkt",
+        "menge": "",
+        "details": "Königin dokumentiert: Königin 2026 (nach 2. Schwarm)."
+      },
+      {
+        "timestamp": "2026-06-11T19:48:03.824116+02:00",
+        "aktion": "wiegen",
+        "menge": "46 kg",
+        "details": "Reguläre Gewichtsmessung"
+      },
+      {
+        "timestamp": "2026-07-01T17:28:46.685767+02:00",
+        "aktion": "wiegen",
+        "menge": "56 kg",
+        "details": "Wiegen: 56 kg brutto (beide Seiten, je 28 kg pro Seite)"
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "honig_ernte",
+        "menge": "18 kg (gesamt aus 3 Völkern)",
+        "details": "Honig geerntet. Volk 2 (Grüner Stock). Alle 3 Völker auf 1 Brutraum reduziert. Gewicht nach Ernte: 26 kg."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "konfiguration",
+        "menge": "1 Brutraum",
+        "details": "Volk auf 1 Brutraum reduziert (vorher 2 Bruträume + Honigraum). Nach Honigernte eingeengt."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "26 kg",
+        "details": "Gewichtsmessung nach Honigernte und Einengung auf 1 Brutraum: 26 kg."
+      },
+      {
+        "timestamp": "2026-07-23T16:00:00+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "120 ml Ameisensäure (60%)",
+        "details": "Varroa-Behandlung mit Nassenheider-Verdunster gestartet. 120 ml Ameisensäure (60%) in den Verdunster gegeben. Behandlung läuft."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "28 kg",
+        "details": "Gewicht heute: 28 kg (1 Brutraum). Schwerstes Volk, +3 kg zu Rot/Gelb."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "10 Milben",
+        "details": "Einschub während AS-Behandlung eingelegt. Ausgezählt: 10 Milben. Sehr niedrig, Behandlung wirkt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "behandlung",
+        "menge": "+125 ml AS nachgefüllt",
+        "details": "125 ml Ameisensäure waren verdampft. Nachgefüllt. Kleinster Verdampfer aufgesetzt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "beobachtung",
+        "menge": "",
+        "details": "Bienenbart am äußeren Rand (Sammeln tagsüber). Zusätzliche Wassertränke aufgestellt."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "varroa_ende",
+        "menge": "",
+        "details": "Varroa-Behandlung (Ameisensäure 60%) beendet. Aufbau: 1 Brutraum mit Deckel (1 Zarge)."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "wiegen",
+        "menge": "24 kg brutto / 12.0 kg netto",
+        "details": "Brutto 24 kg (Hälfte gemessen ×2). 1 Zarge (Tara 12.0 kg) → Netto 12.0 kg."
+      },
+      {
+        "timestamp": "2026-08-02T19:23:43.556127+02:00",
+        "aktion": "fütterung",
+        "menge": "1 kg",
+        "details": "Anfütterung nach Varroa-Behandlung: 1 kg Apifonda (unten aufgeschnitten, direkt auf Oberträger unter Deckel, ohne Futterzarge)."
+      },
+      {
+        "timestamp": "2026-08-20T20:00",
+        "aktion": "wiegen",
+        "menge": "24 kg brutto / 12 kg netto",
+        "details": "Brutto 24 kg (Hälfte gemessen ×2, Rohwert 12 kg). 1 Zarge (Tara 12.0 kg) → Netto 12 kg."
+      },
+      {
+        "timestamp": "2026-08-20T20:15",
+        "aktion": "fütterung",
+        "menge": "1 kg",
+        "details": "1 Tüte Apifonda (1 kg) — mehr war nicht mehr vorrätig."
+      },
+      {
+        "timestamp": "2026-08-20T20:30",
+        "aktion": "doku",
+        "menge": "",
+        "details": "Nachgetragen (Nutzerangabe): Zugefüttert bei Varroa-Entnahme (02.08.) UND bei Behandlung (Start 23.07.) — jeweils 2 Tüten Apifonda (2 kg) pro Volk."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_kontrolle",
+        "menge": "2-3 Milben/Tag",
+        "details": "Varroa-Einschübe entnommen: pro Volk ca. 2-3 Milben pro Tag (niedriger Befall). Zählbretter entfernt."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "",
+        "details": "2. Varroa-Behandlung gestartet: Nassenheider-Verdunster (Ameisensäure). Aufbau: 1 Brutraum + 1 leere Zarge für den Verdunster."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "fütterung",
+        "menge": "",
+        "details": "Futterteig (weiße Beutel) auf den Waben als Reserve während der Ameisensäure-Behandlung (Volk hat zu wenig eingelagert)."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "wiegen",
+        "menge": "27.6 kg brutto / 11.1 kg netto",
+        "details": "Brutto 27.6 kg (Hälfte gemessen ×2, Rohwert 13.8 kg). Aufbau: 1 Brutraum (mit Rähmchen) + 1 LEERE Zarge (ohne Rähmchen, für Nassenheider) + Boden/Deckel. Tara 16,5 kg = 12,0 kg (1 Zarge mit Boden+Deckel) + 4,5 kg (leere Zarge, Schätzung, nicht gewogen). Nassenheider (~0,3 kg) nicht abgezogen. Netto 11.1 kg."
+      },
+      {
+        "timestamp": "2026-09-08T16:31:31.369256+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "7 Milben",
+        "details": "Varroa-Einschübe entnommen und ausgezählt: 7 Milben nach der 2. Ameisensäure-Behandlung (Start 22.08.)."
+      },
+      {
+        "timestamp": "2026-09-08T16:35:11.109873+00:00",
+        "aktion": "wiegen",
+        "menge": "24.8 kg brutto / 12.8 kg netto",
+        "details": "Brutto 24.8 kg (Rohwert 12.4 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 12.8 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 8.3 kg)."
+      },
+      {
+        "timestamp": "2026-09-17T15:39:25.817933+00:00",
+        "aktion": "wiegen",
+        "menge": "24.4 kg brutto / 12.4 kg netto",
+        "details": "Brutto 24.4 kg (Rohwert 12.2 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 12.4 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 7.9 kg). Auffütterung (flüssig) für 17.09. angekündigt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "fütterung",
+        "menge": "~9.3 kg",
+        "details": "Futterbehälter leer entnommen. Gesamtmenge von 28 kg Sirup (gleichmäßig auf alle 3 Völker verteilt, ca. 9,3 kg pro Volk) vollständig aufgefressen und abgenommen."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "konfiguration",
+        "menge": "1 BR + 1 leere Zarge",
+        "details": "Aufbau: 1 Brutzarge (unten) + Trenneinschub + 1 leere Zarge (oben). Flugloch zum Schutz gegen aktive Wespen und Räuberei auf Daumenbreite verengt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "wiegen",
+        "menge": "32.6 kg brutto / 16.1 kg netto",
+        "details": "Brutto 32.6 kg (Rohwert 16.3 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 16.1 kg. Reiner Futtervorrat ca. 13.5 kg (sehr stark eingewintert)."
       }
-    ]
+    ],
+    "königin_jahr": "2026 (nach Schwarm)",
+    "konfiguration": "1 Brutraum"
   },
   "3": {
     "volk_id": "3",
-    "name": "Gelber Ableger (Demo)",
-    "standort": "Muster-Stand Obstwiese",
-    "rasse": "Carnica",
-    "königin_gezeichnet": "2026-06 (Weiß)",
-    "königin_jahr": "2026",
-    "konfiguration": "1 Brutraum",
-    "letzte_varroa_behandlung": "2026-06-12",
-    "letzte_fütterung": "2026-09-28",
-    "besondere_hinweise": "Brutableger aus Volk 1 (fiktive Beispieldaten)",
+    "name": "Gelber Stock",
+    "standort": "Garagen-Dach, Ludwigsfelde",
+    "rasse": "unbekannt",
+    "königin_gezeichnet": "",
+    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_fütterung": "2026-10-04",
+    "besondere_hinweise": "Ableger (26.04. aus Volk 1&2), mit Schwarm von Grün verstärkt",
     "logs": [
       {
-        "timestamp": "2026-05-14T16:45:00+02:00",
-        "aktion": "ableger",
-        "menge": "2 Brutwaben + 1 Futterwabe",
-        "quelle": "sprachnachricht",
-        "details": "Brutableger aus Volk 1 gebildet, Flugloch eng gestellt."
+        "timestamp": "2026-04-17T07:25:26.519430+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Keine Fütterung nötig wegen Kirschblüte. Varroa‑Kontrolle in 2 Tagen (19.04.)."
       },
       {
-        "timestamp": "2026-06-12T17:15:00+02:00",
-        "aktion": "varroa_behandlung",
-        "menge": "40 ml",
-        "quelle": "sprachnachricht",
-        "details": "Brutfreie Sprühbehandlung mit Milchsäure 15 % ad us. vet. vor Verdeckelung der ersten eigenen Brut.",
-        "arzneimittel": {
-          "mittel": "Milchsäure 15 % ad us. vet.",
-          "charge": "DEMO-2026-M04",
-          "menge": "40 ml (ca. 6 ml je Wabenseite)",
-          "anwendung": "Sprühen (brutfreier Ableger)",
-          "wartezeit": "0 Tage (Ableger ohne Honigernte im laufenden Jahr)",
-          "anwender": "Max Mustermann",
-          "zeitraum_ende": "2026-06-12"
-        }
+        "timestamp": "2026-04-20T07:11:32.668Z",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 20.04.2026: Beute (linker Stapel) gelb‑gelb, zwei Zargen, auf Paletten auf Dach. Leere Beute? Flugloch frei, kein Anflug im Bild. Dach nass (Regen). Zustand äußerlich intakt."
       },
       {
-        "timestamp": "2026-09-28T19:05:00+02:00",
+        "timestamp": "2026-04-26T12:00:00+02:00",
+        "aktion": "ableger_gebildet",
+        "menge": "4 Rähmchen",
+        "details": "Ableger erfolgreich gegründet. Bestückt mit 1x Futter & 1x Brut aus rotem Stock (Volk 1) sowie 1x Futter & 1x jüngste Brut aus grünem Stock (Volk 2). Volk besteht aktuell nur aus einem Brutraum."
+      },
+      {
+        "timestamp": "2026-04-30T10:00:00+02:00",
+        "aktion": "füttern",
+        "menge": "2 kg Zuckerteig + zuckerbasierte Pollenergänzung",
+        "details": "Notfütterung zur Vorbeugung gegen Verhungern: 2 kg Zuckerteig und Api-Pollenersatz."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "planung",
+        "menge": "",
+        "details": "Kontrolle auf Weiselrichtigkeit (Königin) in ca. 2 Wochen erforderlich."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "todo",
+        "menge": "",
+        "details": "Regelmäßiges Wiegen vergessen, muss zwingend morgen nachgeholt werden."
+      },
+      {
+        "timestamp": "2026-05-01T12:45:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Varroawindel eingeschoben. Auszählen in 3 Tagen."
+      },
+      {
+        "timestamp": "2026-05-01T12:46:00+02:00",
         "aktion": "wiegen",
-        "menge": "25,4 kg brutto / 13,4 kg netto",
-        "quelle": "sprachnachricht",
-        "details": "Kofferwaage 12,7 kg × 2 = 25,4 kg brutto. Tara 12,0 kg = 13,4 kg Netto. Stark genug für die Überwinterung."
+        "menge": "20 kg",
+        "details": "Gewichtsmessung heute."
+      },
+      {
+        "timestamp": "2026-05-01T12:47:00+02:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 01.05.: Die kleine gelbe Beute (Ableger) zeigt deutlich weniger Flugbetrieb, keine Bienen vorlagernd, was normal ist für einen kleinen Ableger."
+      },
+      {
+        "timestamp": "2026-05-04T06:55:51.283647+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "2. Windelkontrolle nach 3 Tagen: ca. 10 Milben sichtbar. 0-1 tote Bienen. Viel helles Wachs (starke Bruttätigkeit!). Windel trocken. Keine Ameisen/Wachsmotten. Aktivstes Volk der drei. Nächster Schritt: Öl-Windel für 3 Tage einlegen zur genaueren Zählung."
+      },
+      {
+        "timestamp": "2026-05-23T12:00:00+02:00",
+        "aktion": "verstärkt",
+        "menge": "1 Schwarm von Grün",
+        "details": "Mit dem 1. Schwarm von Volk 2 (Grün) verstärkt. Volk wächst."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "schwarmzellen_brechen",
+        "menge": "",
+        "details": "Schwarmzellen gebrochen, um weiteres Schwärmen zu verhindern."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "drohnenbrut_schneiden",
+        "menge": "",
+        "details": "Drohnenbrut geschnitten (Varroa-Prophylaxe)."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "konfiguration",
+        "menge": "2 Bruträume + 1 Honigraum",
+        "details": "Volk auf 2 Bruträume und 1 Honigraum erweitert (vorher nur 1 Brutraum)."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "wiegen",
+        "menge": "42 kg",
+        "details": "Gewichtsmessung. Zargen: 3 (2 BR + 1 HR). Netto ca. 16,6 kg."
+      },
+      {
+        "timestamp": "2026-05-30T17:14:56+02:00",
+        "aktion": "königin_vermerkt",
+        "menge": "",
+        "details": "Königin dokumentiert: Königin 2026."
+      },
+      {
+        "timestamp": "2026-06-11T19:48:03.824116+02:00",
+        "aktion": "wiegen",
+        "menge": "48 kg",
+        "details": "Reguläre Gewichtsmessung"
+      },
+      {
+        "timestamp": "2026-07-01T17:28:46.685767+02:00",
+        "aktion": "wiegen",
+        "menge": "54 kg",
+        "details": "Wiegen: 54 kg brutto (beide Seiten, je 27 kg pro Seite)"
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "honig_ernte",
+        "menge": "18 kg (gesamt aus 3 Völkern)",
+        "details": "Honig geerntet. Volk 3 (Gelber Stock). Alle 3 Völker auf 1 Brutraum reduziert. Gewicht nach Ernte: 23 kg."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "konfiguration",
+        "menge": "1 Brutraum",
+        "details": "Volk auf 1 Brutraum reduziert (vorher 2 Bruträume + Honigraum). Nach Honigernte eingeengt."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "23 kg",
+        "details": "Gewichtsmessung nach Honigernte und Einengung auf 1 Brutraum: 23 kg."
+      },
+      {
+        "timestamp": "2026-07-23T16:00:00+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "120 ml Ameisensäure (60%)",
+        "details": "Varroa-Behandlung mit Nassenheider-Verdunster gestartet. 120 ml Ameisensäure (60%) in den Verdunster gegeben. Behandlung läuft."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "25 kg",
+        "details": "Gewicht heute: 25 kg (1 Brutraum)."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "⏳ ausstehend",
+        "details": "Einschub entnommen. Auszählung noch nicht erfolgt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "behandlung",
+        "menge": "+125 ml AS nachgefüllt",
+        "details": "125 ml Ameisensäure waren verdampft. Nachgefüllt. Kleinster Verdampfer aufgesetzt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "beobachtung",
+        "menge": "",
+        "details": "Bienenbart am äußeren Rand (Sammeln tagsüber). Zusätzliche Wassertränke aufgestellt."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "varroa_ende",
+        "menge": "",
+        "details": "Varroa-Behandlung (Ameisensäure 60%) beendet. Aufbau: 1 Brutraum mit Deckel (1 Zarge)."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "wiegen",
+        "menge": "20 kg brutto / 8.0 kg netto",
+        "details": "Brutto 20 kg (Hälfte gemessen ×2). 1 Zarge (Tara 12.0 kg) → Netto 8.0 kg."
+      },
+      {
+        "timestamp": "2026-08-02T19:23:43.556127+02:00",
+        "aktion": "fütterung",
+        "menge": "2 kg",
+        "details": "Anfütterung nach Varroa-Behandlung: 2 kg Apifonda (unten aufgeschnitten, direkt auf Oberträger unter Deckel, ohne Futterzarge)."
+      },
+      {
+        "timestamp": "2026-08-20T20:00",
+        "aktion": "wiegen",
+        "menge": "22 kg brutto / 10 kg netto",
+        "details": "Brutto 22 kg (Hälfte gemessen ×2, Rohwert 11 kg). 1 Zarge (Tara 12.0 kg) → Netto 10 kg."
+      },
+      {
+        "timestamp": "2026-08-20T20:15",
+        "aktion": "fütterung",
+        "menge": "1 kg",
+        "details": "1 Tüte Apifonda (1 kg) — mehr war nicht mehr vorrätig."
+      },
+      {
+        "timestamp": "2026-08-20T20:30",
+        "aktion": "doku",
+        "menge": "",
+        "details": "Nachgetragen (Nutzerangabe): Zugefüttert bei Varroa-Entnahme (02.08.) UND bei Behandlung (Start 23.07.) — jeweils 2 Tüten Apifonda (2 kg) pro Volk."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_kontrolle",
+        "menge": "2-3 Milben/Tag",
+        "details": "Varroa-Einschübe entnommen: pro Volk ca. 2-3 Milben pro Tag (niedriger Befall). Zählbretter entfernt."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "",
+        "details": "2. Varroa-Behandlung gestartet: Nassenheider-Verdunster (Ameisensäure). Aufbau: 1 Brutraum + 1 leere Zarge für den Verdunster."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "fütterung",
+        "menge": "",
+        "details": "Futterteig (weiße Beutel) auf den Waben als Reserve während der Ameisensäure-Behandlung (Volk hat zu wenig eingelagert)."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "wiegen",
+        "menge": "25.8 kg brutto / 9.3 kg netto",
+        "details": "Brutto 25.8 kg (Hälfte gemessen ×2, Rohwert 12.9 kg). Aufbau: 1 Brutraum (mit Rähmchen) + 1 LEERE Zarge (ohne Rähmchen, für Nassenheider) + Boden/Deckel. Tara 16,5 kg = 12,0 kg (1 Zarge mit Boden+Deckel) + 4,5 kg (leere Zarge, Schätzung, nicht gewogen). Nassenheider (~0,3 kg) nicht abgezogen. Netto 9.3 kg."
+      },
+      {
+        "timestamp": "2026-09-08T16:31:31.369256+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "4 Milben",
+        "details": "Varroa-Einschübe entnommen und ausgezählt: 4 Milben nach der 2. Ameisensäure-Behandlung (Start 22.08.)."
+      },
+      {
+        "timestamp": "2026-09-08T16:35:11.109873+00:00",
+        "aktion": "wiegen",
+        "menge": "22.0 kg brutto / 10.0 kg netto",
+        "details": "Brutto 22.0 kg (Rohwert 11.0 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 10.0 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 5.5 kg)."
+      },
+      {
+        "timestamp": "2026-09-17T15:39:25.817933+00:00",
+        "aktion": "wiegen",
+        "menge": "21.4 kg brutto / 9.4 kg netto",
+        "details": "Brutto 21.4 kg (Rohwert 10.7 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 9.4 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 4.9 kg). Auffütterung (flüssig) für 17.09. angekündigt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "fütterung",
+        "menge": "~9.3 kg",
+        "details": "Futterbehälter leer entnommen. Gesamtmenge von 28 kg Sirup (gleichmäßig auf alle 3 Völker verteilt, ca. 9,3 kg pro Volk) vollständig aufgefressen und abgenommen."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "konfiguration",
+        "menge": "1 BR + 1 leere Zarge",
+        "details": "Aufbau: 1 Brutzarge (unten) + Trenneinschub + 1 leere Zarge (oben). Flugloch zum Schutz gegen aktive Wespen und Räuberei auf Daumenbreite verengt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "wiegen",
+        "menge": "30.0 kg brutto / 13.5 kg netto",
+        "details": "Brutto 30.0 kg (Rohwert 15.0 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 13.5 kg. Reiner Futtervorrat ca. 11.0 kg (gut eingewintert)."
       }
-    ]
+    ],
+    "königin_jahr": "2026",
+    "konfiguration": "1 Brutraum"
   },
   "meta": {
-    "letzte_aktualisierung": "2026-09-28",
-    "imkerei": {
-      "name": "Muster-Imkerei Obstwiese (Demo)",
-      "inhaber": "Max Mustermann",
-      "registriernummer": "DE-00-000-00000 (Muster)",
-      "hauptstandort": "Obstwiese Nord, 12345 Musterstadt",
-      "beutensystem": "Zander / Deutsch Normal (Holz)"
-    },
+    "qualitaetshinweis": "Der Honig wurde von einem deutschen Landwirt geprüft und die Qualität als sehr gut eingestuft.",
+    "letzte_aktualisierung": "2026-09-17",
     "tara": {
       "zarge_mit_raehmchen": 6.2,
       "eine_zarge_mit_boden_deckel": 12.0,
       "zwei_zargen_mit_boden_deckel": 19.2,
       "drei_zargen_mit_boden_deckel": 25.4
     },
-    "honigernte_jahr": "14,5 kg (Demo-Saison 2026)",
-    "qualitaetshinweis": "Fiktive Beispieldaten zur Demonstration. Ziehen Sie Ihre eigene voelker.json in das Feld oben, um Ihre echten Daten rein lokal im Browser anzuzeigen."
+    "honigernte_2026": "18 kg (19.07.2026)",
+    "varroa_behandlung_1": {
+      "start": "2026-07-23",
+      "mittel": "Ameisensäure 60%",
+      "menge": "120 ml",
+      "verdunster": "Nassenheider",
+      "dauer_empfohlen": "14 Tage",
+      "kontrolle_empfohlen": "2026-07-30",
+      "ende_empfohlen": "2026-08-06",
+      "zweite_behandlung_empfohlen": "2026-08-13",
+      "ende_tatsaechlich": "2026-08-02"
+    },
+    "varroa_behandlung_2": {
+      "start": "2026-08-22",
+      "method": "Nassenheider (Ameisensäure)",
+      "hinweise": "Leere Zarge für Verdunster aufgesetzt; Futterteig-Reserven auf Waben"
+    }
   }
 }

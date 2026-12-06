@@ -1,452 +1,1509 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bienen-Dashboard &amp; Behörden-Bestandsbuch (TAMG)</title>
-  <style>
-    :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --subtle: #f1f5f9;
-      --ink: #0f172a;
-      --muted: #5b6778;
-      --border: #e2e8f0;
-      --primary: #0f6b63;
-      --primary-soft: #eef8f6;
-      --amber: #b45309;
-      --amber-soft: #fffbeb;
-      --amber-border: #fde68a;
-      --navy: #0f2433;
-      --radius: 12px;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
-    header { background: var(--navy); color: #f8fafc; padding: 1.4rem 1.5rem; border-bottom: 3px solid var(--primary); }
-    .header-inner { max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-    header h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.02em; }
-    header p { margin: 0.25rem 0 0; font-size: 0.88rem; color: #cbd5e1; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .btn { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.48rem 0.9rem; border-radius: 8px; border: 1px solid transparent; font-size: 0.84rem; font-weight: 600; cursor: pointer; text-decoration: none; font-family: inherit; }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-sec { background: rgba(255,255,255,0.12); color: #f8fafc; border-color: rgba(255,255,255,0.22); }
-    .btn-light { background: var(--surface); color: var(--ink); border-color: var(--border); }
-    .btn:hover { opacity: 0.92; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bienenvölker Dashboard</title>
+<style>
+* { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+body { background: #f0f2f5; margin: 0; padding: 16px; color: #1a1a2e; }
+.container { max-width: 1300px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 24px; background: white; border-radius: 16px; padding: 28px 20px 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+h1 { color: #d97706; margin: 0 0 6px; font-size: 2.2rem; }
+.subtitle { color: #6b7280; font-size: 0.95rem; }
+.btn-group { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+.btn { padding: 9px 18px; border: none; border-radius: 8px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: all 0.2s; }
+.btn-csv { background: #047857; color: #fff; } .btn-csv:hover { background: #065f46; }
+.btn-txt { background: #b45309; color: #fff; } .btn-txt:hover { background: #92400e; }
+.btn-json { background: #4338ca; color: #fff; } .btn-json:hover { background: #3730a3; }
 
-    .wrap { max-width: 1120px; margin: 1.4rem auto 3rem; padding: 0 1.25rem; }
+/* Stats Row */
+.stats { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.stat-card { flex: 1; min-width: 150px; background: white; border-radius: 12px; padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.stat-card h3 { margin: 0 0 4px; font-size: 0.8rem; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+.stat-value { font-size: 2rem; font-weight: 800; color: #d97706; }
 
-    /* Dropzone */
-    .dropbar {
-      background: var(--surface); border: 1.5px dashed #94a3b8; border-radius: var(--radius);
-      padding: 0.9rem 1.2rem; margin-bottom: 1.25rem;
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem;
-      font-size: 0.88rem; color: var(--muted); transition: border-color 0.15s, background 0.15s;
-    }
-    .dropbar.dragover { border-color: var(--primary); background: var(--primary-soft); color: var(--ink); }
-    .dropbar strong { color: var(--ink); }
-    .status-pill { font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--primary-soft); color: var(--primary); border: 1px solid #bfe5df; }
+/* Main table */
+.card { background: white; border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.04); }
+.card h2 { margin: 0 0 16px; font-size: 1.2rem; color: #374151; display: flex; align-items: center; gap: 8px; }
+.table-wrap { overflow-x: auto; }
+.table-hint { display: none; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 900px; }
+th { background: #f8fafc; text-align: left; padding: 12px 14px; font-weight: 600; color: #4b5563; border-bottom: 2px solid #e5e7eb; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.3px; }
+td { padding: 12px 14px; border-bottom: 1px solid #f3f4f6; vertical-align: middle; }
+tr:hover { background: #fffbeb; }
+.volk-name { font-weight: 700; color: #1f2937; font-size: 1rem; }
+.volk-id { display: inline-block; background: #e0e7ff; color: #3730a3; padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; }
+.kg-ok { color: #047857; } .kg-warn { color: #b45309; } .kg-crit { color: #b91c1c; }
 
-    /* Tabs */
-    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.25rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
-    .tab-btn { background: transparent; border: 1px solid transparent; padding: 0.5rem 1rem; border-radius: 8px; font-weight: 650; font-size: 0.9rem; color: var(--muted); cursor: pointer; font-family: inherit; }
-    .tab-btn.active { background: var(--surface); color: var(--primary); border-color: var(--border); box-shadow: 0 1px 3px rgba(15,23,42,0.05); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+/* Quick-Stats Mini-Badges */
+.qstats { display: flex; gap: 4px; flex-wrap: wrap; }
+.qstat { font-size: 0.7rem; padding: 2px 6px; border-radius: 8px; white-space: nowrap; }
 
-    /* KPIs & Cards */
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; margin-bottom: 1.25rem; }
-    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.15rem; }
-    .kpi-label { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
-    .kpi-val { font-size: 1.45rem; font-weight: 800; margin-top: 0.2rem; color: var(--ink); }
-    .kpi-sub { font-size: 0.8rem; color: var(--muted); margin-top: 0.15rem; }
+/* Chronik */
+.chronicle { max-height: 600px; overflow-y: auto; }
+.ch-entry { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+.ch-icon { font-size: 1.2rem; width: 28px; text-align: center; flex-shrink: 0; }
+.ch-body { flex: 1; }
+.ch-meta { font-size: 0.75rem; color: #6b7280; }
+.ch-volk { font-size: 0.75rem; font-weight: 700; }
+.ch-action { font-size: 0.85rem; font-weight: 600; color: #374151; }
+.ch-detail { font-size: 0.8rem; color: #6b7280; margin-top: 2px; }
 
-    .volk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.35rem; }
-    .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
-    .card h2 { margin: 0; font-size: 1.12rem; }
-    .badge { font-size: 0.74rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; background: var(--subtle); color: var(--ink); border: 1px solid var(--border); white-space: nowrap; }
-    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem 0.8rem; font-size: 0.85rem; margin: 0.7rem 0; padding: 0.7rem; background: var(--subtle); border-radius: 8px; }
-    .meta-grid span { color: var(--muted); display: block; font-size: 0.75rem; }
-    .meta-grid strong { color: var(--ink); }
-    .last-note { font-size: 0.86rem; color: #334155; border-top: 1px solid var(--border); padding-top: 0.65rem; margin-top: 0.65rem; }
+/* Legend */
+.legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.leg-item { font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; background: #f3f4f6; display: flex; align-items: center; gap: 4px; }
 
-    /* Filter & Tables */
-    .filter-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
-    .filter-row select, .filter-row input { padding: 0.48rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.88rem; background: var(--surface); color: var(--ink); font-family: inherit; }
-    .filter-row input { flex: 1 1 220px; }
-    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
-    th, td { border-bottom: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; vertical-align: top; }
-    th { background: var(--subtle); font-weight: 700; color: var(--ink); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; }
-    tr:last-child td { border-bottom: none; }
-    .act-pill { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: var(--subtle); color: var(--ink); }
-    .act-varroa { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    .act-futter { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
-    .act-gewicht { background: var(--primary-soft); color: var(--primary); border: 1px solid #bfe5df; }
+/* Datenquelle / Tankdeckel-Prinzip */
+.dropbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  background: #fff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 12px 18px; margin-bottom: 18px;
+  font-size: 0.85rem; color: #4b5563; transition: border-color .15s, background .15s; }
+.dropbar.dragover { border-color: #047857; background: #ecfdf5; color: #065f46; }
+.dropbar strong { color: #1f2937; }
+.status-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; white-space: nowrap; }
 
-    /* Bestandsbuch Header */
-    .stammdaten { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.15rem 1.35rem; margin-bottom: 1rem; }
-    .stammdaten h2 { margin: 0 0 0.6rem; font-size: 1.15rem; }
-    .stamm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.6rem 1.2rem; font-size: 0.88rem; }
-    .stamm-grid span { color: var(--muted); display: block; font-size: 0.76rem; }
-    .hinweis-box { background: var(--amber-soft); border: 1px solid var(--amber-border); border-left: 4px solid var(--amber); border-radius: 8px; padding: 0.8rem 1rem; font-size: 0.86rem; color: #78350f; margin-bottom: 1rem; }
+/* Bestandsbuch (TAMG) */
+.bestaetigung { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #b45309;
+  border-radius: 8px; padding: 10px 14px; font-size: 0.83rem; color: #78350f; margin-bottom: 14px; }
+.stammdaten { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 24px; font-size: 0.85rem; margin-bottom: 16px; }
+.stammdaten span { display: block; color: #6b7280; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .3px; }
+.bestandsbuch-hidden { display: none; }
+table.bb { min-width: 760px; font-size: 0.82rem; }
+table.bb td { vertical-align: top; }
 
-    #estel-legal-footer { margin-top: 2rem; padding: 1rem; border-top: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 0.82rem; text-align: center; }
-    #estel-legal-footer a { color: var(--primary); text-decoration: none; }
-    #estel-legal-footer a:hover { text-decoration: underline; }
+@media print {
+  .btn-group, .dropbar, .stats, .table-hint, #dash-legend, .no-print { display: none !important; }
+  body { background: #fff; padding: 0; }
+  .card { box-shadow: none; border: 1px solid #94a3b8; page-break-inside: auto; }
+  .bestandsbuch-hidden { display: block !important; }
+  .bestaetigung { display: none; }
+  #card-volksuebersicht, #card-chronik { display: none !important; }
+  table { min-width: 0; }
+}
 
-    @media print {
-      header, .dropbar, .tabs, .filter-row, .no-print, #estel-legal-footer { display: none !important; }
-      body { background: #fff; }
-      .wrap { max-width: none; margin: 0; padding: 0; }
-      .tab-panel { display: none !important; }
-      #tab-bestandsbuch { display: block !important; }
-      .stammdaten, .table-wrap { border: 1px solid #94a3b8; }
-      table { font-size: 0.8rem; }
-    }
-  </style>
+footer { text-align: center; margin-top: 30px; color: #6b7280; font-size: 0.8rem; }
+@media (max-width: 768px) { h1 { font-size: 1.5rem; } .stat-card { min-width: 100px; } .table-hint { display: block; font-size: 0.75rem; color: #6b7280; text-align: center; margin-top: 6px; } }
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <div>
-        <h1>Bienen-Dashboard &amp; Bestandsbuch</h1>
-        <p id="header-sub">Lokal im Browser &middot; Tankdeckel-Prinzip (keine Datenübertragung) &middot; Agenten-Skill im Repository</p>
-      </div>
-      <div class="toolbar">
-        <label class="btn btn-primary" for="jsonFileInput">Eigene voelker.json laden</label>
-        <input id="jsonFileInput" type="file" accept=".json" style="display:none" />
-        <button class="btn btn-sec" type="button" onclick="downloadJSON()">JSON speichern</button>
-        <button class="btn btn-sec" type="button" onclick="downloadCSV()">CSV-Export</button>
-        <button class="btn btn-sec" type="button" onclick="printBestandsbuch()">Bestandsbuch drucken / PDF</button>
-      </div>
+<div class="container">
+<header>
+    <h1>🐝 Bienenvölker Dashboard</h1>
+    <div class="subtitle" id="dash-subtitle">Stand wird geladen…</div>
+    <div class="btn-group">
+        <button class="btn btn-csv" onclick="downloadCSV()">📥 CSV (Excel)</button>
+        <button class="btn btn-txt" onclick="downloadTXT()">📝 Text-Bericht</button>
+        <label class="btn btn-json" for="jsonFileInput" style="display:inline-block">📂 Eigene voelker.json laden</label>
+        <input id="jsonFileInput" type="file" accept=".json,application/json" style="display:none">
+        <button class="btn btn-json" onclick="downloadJSON()">💾 JSON speichern</button>
+        <button class="btn btn-txt" onclick="printBestandsbuch()">🖨️ Bestandsbuch (TAMG)</button>
     </div>
-  </header>
+</header>
 
-  <main class="wrap">
-    <div id="dropzone" class="dropbar">
-      <div>
-        <strong>Tankdeckel-Prinzip:</strong> Ziehen Sie Ihre eigene <code>voelker.json</code> hier hinein (oder nutzen Sie den Button oben). Ihre echten Imkerei-Daten bleiben zu 100 % lokal auf Ihrem Gerät.
-      </div>
-      <span id="dataSourcePill" class="status-pill">Daten werden geladen …</span>
+<div class="dropbar" id="dropbar">
+    <div><strong>Tankdeckel-Prinzip:</strong> Eigene <code>voelker.json</code> hierher ziehen (oder oben laden). Die Datei bleibt auf dem Gerät — nichts wird übertragen oder hochgeladen.</div>
+    <span class="status-pill" id="dataSourcePill">Datenquelle wird geprüft …</span>
+</div>
+
+<div class="stats" id="dash-stats"></div>
+<div class="card" id="card-volksuebersicht">
+    <h2>📊 Volksübersicht</h2>
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th>ID</th><th>Volk</th><th>Gewicht</th><th>Aufbau</th><th>👑 Königin</th><th>Letzte Aktionen</th><th>Hinweise</th></tr></thead>
+    <tbody id="volk-tbody"></tbody></table></div>
+    <div class="table-hint">↔ Tabelle horizontal scrollbar</div>
+</div>
+
+<!-- Chronik -->
+<div class="card" id="card-chronik">
+    <h2>📜 Chronik (neueste 80)</h2>
+    <div class="chronicle" id="chronicle-list"></div>
+    <div class="legend" id="dash-legend"></div>
+</div>
+
+<!-- Bestandsbuch nach TAMG (Druck/PDF) -->
+<div class="card bestandsbuch-hidden" id="card-bestandsbuch">
+    <h2>🩺 Bestandsbuch über Tierarzneimittel (TAMG / BienSeuchV)</h2>
+    <div class="bestaetigung">
+        <strong>Aufbewahrungspflicht: 5 Jahre.</strong> Diese Tabelle ist als Nachweis für das Veterinäramt
+        gedacht. Über „Bestandsbuch (TAMG)" wird ausschließlich dieser Abschnitt gedruckt bzw. als PDF gespeichert.
+        Ersetzt keine Rechtsberatung.
     </div>
-
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="uebersicht">Volksübersicht</button>
-      <button class="tab-btn" data-tab="chronik">Chronik &amp; Protokoll</button>
-      <button class="tab-btn" data-tab="bestandsbuch">Behörden-Bestandsbuch (TAMG)</button>
-    </div>
-
-    <!-- Tab 1: Übersicht -->
-    <section id="tab-uebersicht" class="tab-panel active">
-      <div id="kpi-grid" class="kpi-grid"></div>
-      <div id="volk-grid" class="volk-grid"></div>
-    </section>
-
-    <!-- Tab 2: Chronik -->
-    <section id="tab-chronik" class="tab-panel">
-      <div class="filter-row">
-        <select id="filterVolk"><option value="">Alle Völker</option></select>
-        <select id="filterCat">
-          <option value="">Alle Kategorien</option>
-          <option value="varroa">Varroa &amp; Behandlung</option>
-          <option value="futter">Fütterung</option>
-          <option value="gewicht">Wiegen</option>
-          <option value="kontrolle">Kontrolle / Foto / Schwarm</option>
-        </select>
-        <input id="filterSearch" type="search" placeholder="Suche in Details, Menge, Aktion …" />
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Datum</th>
-              <th>Volk</th>
-              <th>Aktion</th>
-              <th>Menge</th>
-              <th>Details</th>
-            </tr>
-          </thead>
-          <tbody id="chronik-body"></tbody>
+    <div class="stammdaten" id="stammdaten-box"></div>
+    <div class="table-wrap">
+        <table class="bb">
+            <thead>
+                <tr>
+                    <th>Zeitraum / Datum</th>
+                    <th>Volk &amp; Standort</th>
+                    <th>Tierarzneimittel</th>
+                    <th>Charge</th>
+                    <th>Menge &amp; Anwendung</th>
+                    <th>Wartezeit</th>
+                    <th>Anwender</th>
+                </tr>
+            </thead>
+            <tbody id="bestandsbuch-body"></tbody>
         </table>
-      </div>
-    </section>
+    </div>
+    <div class="table-hint">↔ Tabelle horizontal scrollbar</div>
+</div>
 
-    <!-- Tab 3: Behörden-Bestandsbuch -->
-    <section id="tab-bestandsbuch" class="tab-panel">
-      <div class="hinweis-box no-print">
-        <strong>Bestandsbuch über Tierarzneimittel (TAMG / BienSeuchV):</strong> Aufbewahrungspflicht in Deutschland: <strong>5 Jahre</strong>. Über <em>„Bestandsbuch drucken / PDF“</em> erzeugen Sie direkt eine druckfertige Nachweistabelle für das Veterinäramt. (Kein Ersatz für Rechtsberatung.)
-      </div>
-      <div class="stammdaten" id="stammdaten-box"></div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Zeitraum / Datum</th>
-              <th>Volk &amp; Standort</th>
-              <th>Tierarzneimittel</th>
-              <th>Charge</th>
-              <th>Menge &amp; Anwendung</th>
-              <th>Wartezeit</th>
-              <th>Anwender</th>
-            </tr>
-          </thead>
-          <tbody id="bestandsbuch-body"></tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+<footer id="dash-footer"></footer>
+<footer id="estel-legal-footer" style="margin-top:24px;padding:10px 16px;border-top:1px solid rgba(148,163,184,0.35);background:rgba(248,250,252,0.92);color:#475569;font:12px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;text-align:center;position:relative;z-index:20;">Michael Estel &middot; <a href="https://estel.email/" style="color:#0f6b63;text-decoration:none;font-weight:600;">Übersicht, Bücher &amp; Kontakt (estel.email)</a> &middot; <a href="https://estel.email/impressum.html" style="color:#0f6b63;text-decoration:none;">Impressum</a> &middot; <a href="https://estel.email/datenschutz.html" style="color:#0f6b63;text-decoration:none;">Datenschutz</a></footer>
+</div>
 
-  <footer id="estel-legal-footer">
-    Michael Estel &middot;
-    <a href="https://estel.email/" style="font-weight:600;">Übersicht, Bücher &amp; Kontakt (estel.email)</a> &middot;
-    <a href="https://estel.email/impressum.html">Impressum</a> &middot;
-    <a href="https://estel.email/datenschutz.html">Datenschutz</a> &middot;
-    <a href="https://github.com/Mitchel85/bienen-dashboard" target="_blank" rel="noopener noreferrer">Imker-Skill &amp; Quellcode (GitHub)</a>
-  </footer>
-
-  <script>
-    let DASH_DATA = {};
-
-    const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-    function getVolks() {
-      return Object.entries(DASH_DATA)
-        .filter(([k, v]) => k !== "meta" && v && typeof v === "object" && Array.isArray(v.logs))
-        .map(([id, v]) => ({ id, ...v }));
-    }
-
-    function fmtDate(ts) {
-      if (!ts) return "–";
-      const d = new Date(ts);
-      if (isNaN(d.getTime())) return String(ts).slice(0, 10);
-      return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "numeric" });
-    }
-
-    function fmtDateTime(ts) {
-      if (!ts) return "–";
-      const d = new Date(ts);
-      if (isNaN(d.getTime())) return String(ts);
-      return d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" }) + " " +
-             d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-    }
-
-    function classify(aktion, details) {
-      const a = (aktion || "").toLowerCase();
-      const d = (details || "").toLowerCase();
-      if (a.includes("varroa") || a.includes("behandlung") || d.includes("ameisensäure") || d.includes("oxalsäure") || d.includes("milchsäure")) return "varroa";
-      if (a.includes("fütter") || a.includes("fuetter")) return "futter";
-      if (a.includes("wieg")) return "gewicht";
-      return "kontrolle";
-    }
-
-    function isTreatmentEntry(log) {
-      if (log.arzneimittel) return true;
-      const a = (log.aktion || "").toLowerCase();
-      return a === "varroa_behandlung" || a === "behandlung";
-    }
-
-    function flattenLogs() {
-      const rows = [];
-      for (const v of getVolks()) {
-        for (const l of v.logs) {
-          rows.push({
-            volk_id: v.volk_id || v.id,
-            volk_name: v.name || ("Volk " + v.id),
-            standort: v.standort || "",
-            ...l
-          });
-        }
+<script>
+const VOELKER_DATA = {
+  "1": {
+    "volk_id": "1",
+    "name": "Roter Stock",
+    "standort": "Garagen-Dach, Ludwigsfelde",
+    "rasse": "Carnica",
+    "königin_gezeichnet": "2025-05",
+    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_fütterung": "2026-10-04",
+    "besondere_hinweise": "",
+    "logs": [
+      {
+        "timestamp": "2026-04-16T15:31:40.055766+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Visuelle Kontrolle Dach‑Beuten: Volk besetzt (unten rot?), Flugaktivität mäßig, Hitzeschutz prüfen."
+      },
+      {
+        "timestamp": "2026-04-16T15:34:00.166823+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Windel sauber gemacht, beginne 3‑tägige Messung des Varroabefalls."
+      },
+      {
+        "timestamp": "2026-04-16T15:37:07.902660+00:00",
+        "aktion": "wiegen",
+        "menge": "40 kg",
+        "details": "Gewichtsmessung roter Stock"
+      },
+      {
+        "timestamp": "2026-04-16T15:43:27.563741+00:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto‑Analyse: Volksstärke mittel, Brutbild lückenhaft (königinbedingt?), Brut gesund, keine Krankheitszeichen, Varroa‑Diagnose fortsetzen."
+      },
+      {
+        "timestamp": "2026-04-16T15:44:19.751312+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Brutraum zu 2/3 mit Wabengängen besetzt (ca. 8 von 12)"
+      },
+      {
+        "timestamp": "2026-04-17T07:25:26.516570+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Keine Fütterung nötig wegen Kirschblüte. Varroa‑Kontrolle in 2 Tagen (19.04.)."
+      },
+      {
+        "timestamp": "2026-04-19T14:24:03.572952",
+        "aktion": "varroa_diagnose",
+        "menge": "0",
+        "details": "Windelmessung nach 3 Tagen: 0 Milben. Kein Befall."
+      },
+      {
+        "timestamp": "2026-04-19T14:26:02.457921",
+        "aktion": "windel_analyse",
+        "menge": "",
+        "details": "Windel nach Varroa‑Kontrolle: Viele Hinweise auf Polleneintrag (gelbe/rote Krümel) und Bruttätigkeit (helle Wachsreste). Keine Milben, starke Sammelaktivität, Brutnest aktiv."
+      },
+      {
+        "timestamp": "2026-04-20T07:11:32.668Z",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 20.04.2026: Beute (rechter Stapel) rot‑rot‑grün, drei Zargen, auf Paletten auf Dach. Volk aktiv? Flugloch frei, kein Anflug im Bild. Dach nass (Regen). Zustand äußerlich intakt."
+      },
+      {
+        "timestamp": "2026-04-26T12:00:00+02:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Weiselrichtig (Königin stiftet). 2 Rähmchen (1x Futter, 1x Brut) für Ablegerbildung in Volk 3 entnommen. Zudem auf Schwarmtrieb geprüft: 2-3 Schwarmzellen gefunden. Schwarmtrieb sollte durch Ablegerbildung nun nachlassen."
+      },
+      {
+        "timestamp": "2026-04-30T09:59:00+02:00",
+        "aktion": "wiegen",
+        "menge": "39 kg",
+        "details": "Gewicht pro Stock sehr leicht."
+      },
+      {
+        "timestamp": "2026-04-30T10:00:00+02:00",
+        "aktion": "füttern & kontrollieren",
+        "menge": "2 kg Zuckerteig + zuckerbasierte Pollenergänzung",
+        "details": "Gewicht auf ca. 39 kg gesunken (-1 kg seit letzter Messung). Viele tote Bienen (auch kleine) in der vergangenen Woche, Bienen tragen diese aus. Akute Verhungerungsgefahr! Notfütterung mit 2 kg Zuckerteig und Api-Pollenersatz durchgeführt."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "planung",
+        "menge": "",
+        "details": "Drohnenbrut konnte nicht geschnitten werden (Bienen haben keine Baurahmen genutzt, Drohnenbrut ist in normalen Brutrahmen verteilt). Daher ist Varroa-Kontrolle besonders wichtig! Wahrscheinlich Milchsäurebehandlung in den nächsten 2 Wochen notwendig."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "todo",
+        "menge": "",
+        "details": "Regelmäßiges Wiegen vergessen, muss zwingend morgen nachgeholt werden."
+      },
+      {
+        "timestamp": "2026-05-01T12:45:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Varroawindel eingeschoben. Auszählen in 3 Tagen."
+      },
+      {
+        "timestamp": "2026-05-01T12:46:00+02:00",
+        "aktion": "wiegen",
+        "menge": "38 kg",
+        "details": "Gewichtsmessung heute."
+      },
+      {
+        "timestamp": "2026-05-01T12:47:00+02:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 01.05.: Bienen lagern massiv vor dem Flugloch (auf Palette) vor. An der weißen Hauswand sitzen ebenfalls einige Bienen. Ursache ist NICHT Hitze oder Schwarmstimmung, sondern das absichtlich verengte Flugloch zum Schutz vor Wespen. Das Nadelöhr führt zum Stau, schützt aber vor Räuberei."
+      },
+      {
+        "timestamp": "2026-05-01T13:00:00+02:00",
+        "aktion": "diagnose",
+        "menge": "",
+        "details": "Ursache für tote Bienen mit gestrecktem Rüssel geklärt: Es gab kaum Pollen im Brutraum und die Stöcke waren extrem leicht. Der Totenfall geht sehr wahrscheinlich auf akuten Hunger / Eiweißmangel zurück (keine Vergiftung). Die bereits durchgeführte Notfütterung mit Zuckerteig (Apifonda) und Pollenersatz war die goldrichtige Maßnahme."
+      },
+      {
+        "timestamp": "2026-05-04T06:55:36.597532+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "2. Windelkontrolle nach 3 Tagen: 0 Milben sichtbar. Ca. 10-12 tote Bienen (vermutlich Maikrankheit). Gemüll überwiegend dunkel (ältere Waben). Windel trocken, gute Belüftung. Keine Ameisen/Wachsmotten. Nächster Schritt: Öl-Windel für 3 Tage einlegen zur genaueren Zählung."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "schwarmzellen_brechen",
+        "menge": "",
+        "details": "Schwarmzellen gebrochen, um weiteres Schwärmen zu verhindern."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "drohnenbrut_schneiden",
+        "menge": "",
+        "details": "Drohnenbrut geschnitten (Varroa-Prophylaxe)."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "konfiguration",
+        "menge": "2 Bruträume + 1 Honigraum",
+        "details": "Volk auf 2 Bruträume und 1 Honigraum erweitert."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "wiegen",
+        "menge": "48 kg",
+        "details": "Gewichtsmessung. Zargen: 3 (2 BR + 1 HR). Netto ca. 22,6 kg."
+      },
+      {
+        "timestamp": "2026-05-30T17:14:56+02:00",
+        "aktion": "königin_vermerkt",
+        "menge": "",
+        "details": "Königin dokumentiert: Königin 2025."
+      },
+      {
+        "timestamp": "2026-06-11T19:48:03.824116+02:00",
+        "aktion": "wiegen",
+        "menge": "54 kg",
+        "details": "Reguläre Gewichtsmessung"
+      },
+      {
+        "timestamp": "2026-07-01T17:28:46.685767+02:00",
+        "aktion": "wiegen",
+        "menge": "58 kg",
+        "details": "Wiegen: 58 kg brutto (beide Seiten, je 29 kg pro Seite)"
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "honig_ernte",
+        "menge": "18 kg (gesamt aus 3 Völkern)",
+        "details": "Honig geerntet. Volk 1 (Roter Stock). Alle 3 Völker auf 1 Brutraum reduziert. Gewicht nach Ernte: 22.5 kg."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "konfiguration",
+        "menge": "1 Brutraum",
+        "details": "Volk auf 1 Brutraum reduziert (vorher 2 Bruträume + Honigraum). Nach Honigernte eingeengt."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "22.5 kg",
+        "details": "Gewichtsmessung nach Honigernte und Einengung auf 1 Brutraum: 22.5 kg."
+      },
+      {
+        "timestamp": "2026-07-23T16:00:00+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "120 ml Ameisensäure (60%)",
+        "details": "Varroa-Behandlung mit Nassenheider-Verdunster gestartet. 120 ml Ameisensäure (60%) in den Verdunster gegeben. Behandlung läuft."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "25 kg",
+        "details": "Gewicht heute: 25 kg (1 Brutraum). Nach Honigernte eingeengt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "20 Milben",
+        "details": "Einschub während AS-Behandlung eingelegt (suboptimal). Ausgezählt: 20 Milben. Im Kontext der laufenden Behandlung unbedenklich."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "behandlung",
+        "menge": "+125 ml AS nachgefüllt",
+        "details": "125 ml Ameisensäure waren verdampft. Nachgefüllt. Kleinster Verdampfer aufgesetzt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "beobachtung",
+        "menge": "",
+        "details": "Bienenbart am äußeren Rand (Sammeln tagsüber). Zusätzliche Wassertränke aufgestellt."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "varroa_ende",
+        "menge": "",
+        "details": "Varroa-Behandlung (Ameisensäure 60%) beendet. Aufbau: 1 Brutraum mit Deckel (1 Zarge)."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "wiegen",
+        "menge": "20 kg brutto / 8.0 kg netto",
+        "details": "Brutto 20 kg (Hälfte gemessen ×2). 1 Zarge (Tara 12.0 kg) → Netto 8.0 kg."
+      },
+      {
+        "timestamp": "2026-08-02T19:23:43.556127+02:00",
+        "aktion": "fütterung",
+        "menge": "2 kg",
+        "details": "Anfütterung nach Varroa-Behandlung: 2 kg Apifonda (unten aufgeschnitten, direkt auf Oberträger unter Deckel, ohne Futterzarge)."
+      },
+      {
+        "timestamp": "2026-08-20T20:00",
+        "aktion": "wiegen",
+        "menge": "21 kg brutto / 9 kg netto",
+        "details": "Brutto 21 kg (Hälfte gemessen ×2, Rohwert 10.5 kg). 1 Zarge (Tara 12.0 kg) → Netto 9 kg."
+      },
+      {
+        "timestamp": "2026-08-20T20:15",
+        "aktion": "fütterung",
+        "menge": "1 kg",
+        "details": "1 Tüte Apifonda (1 kg) — mehr war nicht mehr vorrätig."
+      },
+      {
+        "timestamp": "2026-08-20T20:30",
+        "aktion": "doku",
+        "menge": "",
+        "details": "Nachgetragen (Nutzerangabe): Zugefüttert bei Varroa-Entnahme (02.08.) UND bei Behandlung (Start 23.07.) — jeweils 2 Tüten Apifonda (2 kg) pro Volk."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_kontrolle",
+        "menge": "2-3 Milben/Tag",
+        "details": "Varroa-Einschübe entnommen: pro Volk ca. 2-3 Milben pro Tag (niedriger Befall). Zählbretter entfernt."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "",
+        "details": "2. Varroa-Behandlung gestartet: Nassenheider-Verdunster (Ameisensäure). Aufbau: 1 Brutraum + 1 leere Zarge für den Verdunster."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "fütterung",
+        "menge": "",
+        "details": "Futterteig (weiße Beutel) auf den Waben als Reserve während der Ameisensäure-Behandlung (Volk hat zu wenig eingelagert)."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "wiegen",
+        "menge": "25.2 kg brutto / 8.7 kg netto",
+        "details": "Brutto 25.2 kg (Hälfte gemessen ×2, Rohwert 12.6 kg). Aufbau: 1 Brutraum (mit Rähmchen) + 1 LEERE Zarge (ohne Rähmchen, für Nassenheider) + Boden/Deckel. Tara 16,5 kg = 12,0 kg (1 Zarge mit Boden+Deckel) + 4,5 kg (leere Zarge, Schätzung, nicht gewogen). Nassenheider (~0,3 kg) nicht abgezogen. Netto 8.7 kg."
+      },
+      {
+        "timestamp": "2026-09-08T16:31:31.369256+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "8 Milben",
+        "details": "Varroa-Einschübe entnommen und ausgezählt: 8 Milben nach der 2. Ameisensäure-Behandlung (Start 22.08.)."
+      },
+      {
+        "timestamp": "2026-09-08T16:35:11.109873+00:00",
+        "aktion": "wiegen",
+        "menge": "22.4 kg brutto / 10.4 kg netto",
+        "details": "Brutto 22.4 kg (Rohwert 11.2 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 10.4 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 5.9 kg)."
+      },
+      {
+        "timestamp": "2026-09-17T15:39:25.817933+00:00",
+        "aktion": "wiegen",
+        "menge": "22.0 kg brutto / 10.0 kg netto",
+        "details": "Brutto 22.0 kg (Rohwert 11.0 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 10.0 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 5.5 kg). Auffütterung (flüssig) für 17.09. angekündigt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "fütterung",
+        "menge": "~9.3 kg",
+        "details": "Futterbehälter leer entnommen. Gesamtmenge von 28 kg Sirup (gleichmäßig auf alle 3 Völker verteilt, ca. 9,3 kg pro Volk) vollständig aufgefressen und abgenommen."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "konfiguration",
+        "menge": "1 BR + 1 leere Zarge",
+        "details": "Aufbau: 1 Brutzarge (unten) + Trenneinschub + 1 leere Zarge (oben). Flugloch zum Schutz gegen aktive Wespen und Räuberei auf Daumenbreite verengt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "wiegen",
+        "menge": "31.0 kg brutto / 14.5 kg netto",
+        "details": "Brutto 31.0 kg (Rohwert 15.5 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 14.5 kg. Reiner Futtervorrat ca. 12.0 kg (optimal eingewintert)."
       }
-      rows.sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
-      return rows;
+    ],
+    "königin_jahr": "2025",
+    "konfiguration": "1 Brutraum"
+  },
+  "2": {
+    "volk_id": "2",
+    "name": "Grüner Stock",
+    "standort": "Garagen-Dach, Ludwigsfelde",
+    "rasse": "Buckfast",
+    "königin_gezeichnet": "2025-07",
+    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_fütterung": "2026-10-04",
+    "besondere_hinweise": "2x geschwärmt, 1x zurückgekommen",
+    "logs": [
+      {
+        "timestamp": "2026-04-16T15:31:50.868888+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Visuelle Kontrolle Dach‑Beuten: Volk besetzt (unten grün?), Flugaktivität mäßig, Hitzeschutz prüfen."
+      },
+      {
+        "timestamp": "2026-04-16T15:34:09.860278+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Windel sauber gemacht, beginne 3‑tägige Messung des Varroabefalls."
+      },
+      {
+        "timestamp": "2026-04-16T15:35:52.366522+00:00",
+        "aktion": "wiegen",
+        "menge": "42 kg",
+        "details": "Gewichtsmessung grüner Stock"
+      },
+      {
+        "timestamp": "2026-04-16T15:44:26.776409+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Brutraum zu 2/3 mit Wabengängen besetzt (ca. 8 von 12)"
+      },
+      {
+        "timestamp": "2026-04-16T15:46:46.821622+00:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto‑Analyse: Volk schwach‑mittelstark, Brutbild sehr lückenhaft (schrotschüssig), Futtervorräte knapp, Varroa‑Diagnose dringend, Königin beobachten, evtl. einengen."
+      },
+      {
+        "timestamp": "2026-04-17T07:25:26.518729+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Keine Fütterung nötig wegen Kirschblüte. Varroa‑Kontrolle in 2 Tagen (19.04.)."
+      },
+      {
+        "timestamp": "2026-04-19T14:24:03.572952",
+        "aktion": "varroa_diagnose",
+        "menge": "0",
+        "details": "Windelmessung nach 3 Tagen: 0 Milben. Kein Befall."
+      },
+      {
+        "timestamp": "2026-04-19T14:27:04.698974",
+        "aktion": "windel_analyse",
+        "menge": "",
+        "details": "Windel nach Varroa‑Kontrolle: Viel Polleneintrag (gelbe/rote Krümel) und Bruttätigkeit (helle Wachsreste). Keine Milben, starke Sammelaktivität, Brutnest aktiv trotz vorheriger Schwächeanzeichen."
+      },
+      {
+        "timestamp": "2026-04-20T07:11:32.668Z",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 20.04.2026: Beute (mittlerer Stapel) grün‑rot‑grün, drei Zargen, auf Paletten auf Dach. Volk aktiv? Flugloch frei, kein Anflug im Bild. Dach nass (Regen). Zustand äußerlich intakt."
+      },
+      {
+        "timestamp": "2026-04-26T12:00:00+02:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Weiselrichtig (Königin stiftet). 2 Rähmchen (1x Futter, 1x jüngste Brut) für Ablegerbildung in Volk 3 entnommen. Zudem auf Schwarmtrieb geprüft: 2-3 Schwarmzellen gefunden. Schwarmtrieb sollte durch Ablegerbildung nun nachlassen."
+      },
+      {
+        "timestamp": "2026-04-30T09:59:00+02:00",
+        "aktion": "wiegen",
+        "menge": "39 kg",
+        "details": "Gewicht pro Stock sehr leicht."
+      },
+      {
+        "timestamp": "2026-04-30T10:00:00+02:00",
+        "aktion": "füttern & kontrollieren",
+        "menge": "2 kg Zuckerteig + zuckerbasierte Pollenergänzung",
+        "details": "Gewicht auf ca. 39 kg gesunken (-1 kg seit letzter Messung). Viele tote Bienen (auch kleine) in der vergangenen Woche, Bienen tragen diese aus. Akute Verhungerungsgefahr! Notfütterung mit 2 kg Zuckerteig und Api-Pollenersatz durchgeführt."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "planung",
+        "menge": "",
+        "details": "Drohnenbrut konnte nicht geschnitten werden (Bienen haben keine Baurahmen genutzt, Drohnenbrut ist in normalen Brutrahmen verteilt). Daher ist Varroa-Kontrolle besonders wichtig! Wahrscheinlich Milchsäurebehandlung in den nächsten 2 Wochen notwendig."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "todo",
+        "menge": "",
+        "details": "Regelmäßiges Wiegen vergessen, muss zwingend morgen nachgeholt werden."
+      },
+      {
+        "timestamp": "2026-05-01T12:45:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Varroawindel eingeschoben. Auszählen in 3 Tagen."
+      },
+      {
+        "timestamp": "2026-05-01T12:46:00+02:00",
+        "aktion": "wiegen",
+        "menge": "42 kg",
+        "details": "Gewichtsmessung heute."
+      },
+      {
+        "timestamp": "2026-05-01T12:47:00+02:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 01.05.: Bienen lagern massiv vor dem Flugloch (auf Palette) vor. An der weißen Hauswand sitzen ebenfalls einige Bienen. Ursache ist NICHT Hitze oder Schwarmstimmung, sondern das absichtlich verengte Flugloch zum Schutz vor Wespen. Das Nadelöhr führt zum Stau, schützt aber vor Räuberei."
+      },
+      {
+        "timestamp": "2026-05-01T13:00:00+02:00",
+        "aktion": "diagnose",
+        "menge": "",
+        "details": "Ursache für tote Bienen mit gestrecktem Rüssel geklärt: Es gab kaum Pollen im Brutraum und die Stöcke waren extrem leicht. Der Totenfall geht sehr wahrscheinlich auf akuten Hunger / Eiweißmangel zurück (keine Vergiftung). Die bereits durchgeführte Notfütterung mit Zuckerteig (Apifonda) und Pollenersatz war die goldrichtige Maßnahme."
+      },
+      {
+        "timestamp": "2026-05-04T06:55:44.017931+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "2. Windelkontrolle nach 3 Tagen: 5-8 Milben sichtbar. Ca. 25-30 tote Bienen (vermutlich Maikrankheit). Gemüll überwiegend dunkel. Windel trocken, gute Belüftung. Keine Ameisen/Wachsmotten. Nächster Schritt: Öl-Windel für 3 Tage einlegen zur genaueren Zählung."
+      },
+      {
+        "timestamp": "2026-05-23T12:00:00+02:00",
+        "aktion": "schwarm_abgang",
+        "menge": "1. Schwarm",
+        "details": "1. Schwarm abgegangen. Schwarm eingefangen und zur Verstärkung in Volk 3 (Gelb) gegeben."
+      },
+      {
+        "timestamp": "2026-05-29T14:00:00+02:00",
+        "aktion": "schwarm_abgang",
+        "menge": "2. Schwarm",
+        "details": "2. Schwarm abgegangen. Schwarm gefunden, Königin im Schwarm gesucht und gefunden. Bienen sind anschließend vollständig nach Grün zurückgeflogen."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "schwarmzellen_brechen",
+        "menge": "",
+        "details": "Schwarmzellen gebrochen, um weiteres Schwärmen zu verhindern."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "drohnenbrut_schneiden",
+        "menge": "",
+        "details": "Drohnenbrut geschnitten (Varroa-Prophylaxe)."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "konfiguration",
+        "menge": "2 Bruträume + 1 Honigraum",
+        "details": "Volk auf 2 Bruträume und 1 Honigraum erweitert."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "wiegen",
+        "menge": "44 kg",
+        "details": "Gewichtsmessung. Zargen: 3 (2 BR + 1 HR). Netto ca. 18,6 kg."
+      },
+      {
+        "timestamp": "2026-05-30T17:14:56+02:00",
+        "aktion": "königin_vermerkt",
+        "menge": "",
+        "details": "Königin dokumentiert: Königin 2026 (nach 2. Schwarm)."
+      },
+      {
+        "timestamp": "2026-06-11T19:48:03.824116+02:00",
+        "aktion": "wiegen",
+        "menge": "46 kg",
+        "details": "Reguläre Gewichtsmessung"
+      },
+      {
+        "timestamp": "2026-07-01T17:28:46.685767+02:00",
+        "aktion": "wiegen",
+        "menge": "56 kg",
+        "details": "Wiegen: 56 kg brutto (beide Seiten, je 28 kg pro Seite)"
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "honig_ernte",
+        "menge": "18 kg (gesamt aus 3 Völkern)",
+        "details": "Honig geerntet. Volk 2 (Grüner Stock). Alle 3 Völker auf 1 Brutraum reduziert. Gewicht nach Ernte: 26 kg."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "konfiguration",
+        "menge": "1 Brutraum",
+        "details": "Volk auf 1 Brutraum reduziert (vorher 2 Bruträume + Honigraum). Nach Honigernte eingeengt."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "26 kg",
+        "details": "Gewichtsmessung nach Honigernte und Einengung auf 1 Brutraum: 26 kg."
+      },
+      {
+        "timestamp": "2026-07-23T16:00:00+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "120 ml Ameisensäure (60%)",
+        "details": "Varroa-Behandlung mit Nassenheider-Verdunster gestartet. 120 ml Ameisensäure (60%) in den Verdunster gegeben. Behandlung läuft."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "28 kg",
+        "details": "Gewicht heute: 28 kg (1 Brutraum). Schwerstes Volk, +3 kg zu Rot/Gelb."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "10 Milben",
+        "details": "Einschub während AS-Behandlung eingelegt. Ausgezählt: 10 Milben. Sehr niedrig, Behandlung wirkt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "behandlung",
+        "menge": "+125 ml AS nachgefüllt",
+        "details": "125 ml Ameisensäure waren verdampft. Nachgefüllt. Kleinster Verdampfer aufgesetzt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "beobachtung",
+        "menge": "",
+        "details": "Bienenbart am äußeren Rand (Sammeln tagsüber). Zusätzliche Wassertränke aufgestellt."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "varroa_ende",
+        "menge": "",
+        "details": "Varroa-Behandlung (Ameisensäure 60%) beendet. Aufbau: 1 Brutraum mit Deckel (1 Zarge)."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "wiegen",
+        "menge": "24 kg brutto / 12.0 kg netto",
+        "details": "Brutto 24 kg (Hälfte gemessen ×2). 1 Zarge (Tara 12.0 kg) → Netto 12.0 kg."
+      },
+      {
+        "timestamp": "2026-08-02T19:23:43.556127+02:00",
+        "aktion": "fütterung",
+        "menge": "1 kg",
+        "details": "Anfütterung nach Varroa-Behandlung: 1 kg Apifonda (unten aufgeschnitten, direkt auf Oberträger unter Deckel, ohne Futterzarge)."
+      },
+      {
+        "timestamp": "2026-08-20T20:00",
+        "aktion": "wiegen",
+        "menge": "24 kg brutto / 12 kg netto",
+        "details": "Brutto 24 kg (Hälfte gemessen ×2, Rohwert 12 kg). 1 Zarge (Tara 12.0 kg) → Netto 12 kg."
+      },
+      {
+        "timestamp": "2026-08-20T20:15",
+        "aktion": "fütterung",
+        "menge": "1 kg",
+        "details": "1 Tüte Apifonda (1 kg) — mehr war nicht mehr vorrätig."
+      },
+      {
+        "timestamp": "2026-08-20T20:30",
+        "aktion": "doku",
+        "menge": "",
+        "details": "Nachgetragen (Nutzerangabe): Zugefüttert bei Varroa-Entnahme (02.08.) UND bei Behandlung (Start 23.07.) — jeweils 2 Tüten Apifonda (2 kg) pro Volk."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_kontrolle",
+        "menge": "2-3 Milben/Tag",
+        "details": "Varroa-Einschübe entnommen: pro Volk ca. 2-3 Milben pro Tag (niedriger Befall). Zählbretter entfernt."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "",
+        "details": "2. Varroa-Behandlung gestartet: Nassenheider-Verdunster (Ameisensäure). Aufbau: 1 Brutraum + 1 leere Zarge für den Verdunster."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "fütterung",
+        "menge": "",
+        "details": "Futterteig (weiße Beutel) auf den Waben als Reserve während der Ameisensäure-Behandlung (Volk hat zu wenig eingelagert)."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "wiegen",
+        "menge": "27.6 kg brutto / 11.1 kg netto",
+        "details": "Brutto 27.6 kg (Hälfte gemessen ×2, Rohwert 13.8 kg). Aufbau: 1 Brutraum (mit Rähmchen) + 1 LEERE Zarge (ohne Rähmchen, für Nassenheider) + Boden/Deckel. Tara 16,5 kg = 12,0 kg (1 Zarge mit Boden+Deckel) + 4,5 kg (leere Zarge, Schätzung, nicht gewogen). Nassenheider (~0,3 kg) nicht abgezogen. Netto 11.1 kg."
+      },
+      {
+        "timestamp": "2026-09-08T16:31:31.369256+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "7 Milben",
+        "details": "Varroa-Einschübe entnommen und ausgezählt: 7 Milben nach der 2. Ameisensäure-Behandlung (Start 22.08.)."
+      },
+      {
+        "timestamp": "2026-09-08T16:35:11.109873+00:00",
+        "aktion": "wiegen",
+        "menge": "24.8 kg brutto / 12.8 kg netto",
+        "details": "Brutto 24.8 kg (Rohwert 12.4 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 12.8 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 8.3 kg)."
+      },
+      {
+        "timestamp": "2026-09-17T15:39:25.817933+00:00",
+        "aktion": "wiegen",
+        "menge": "24.4 kg brutto / 12.4 kg netto",
+        "details": "Brutto 24.4 kg (Rohwert 12.2 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 12.4 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 7.9 kg). Auffütterung (flüssig) für 17.09. angekündigt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "fütterung",
+        "menge": "~9.3 kg",
+        "details": "Futterbehälter leer entnommen. Gesamtmenge von 28 kg Sirup (gleichmäßig auf alle 3 Völker verteilt, ca. 9,3 kg pro Volk) vollständig aufgefressen und abgenommen."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "konfiguration",
+        "menge": "1 BR + 1 leere Zarge",
+        "details": "Aufbau: 1 Brutzarge (unten) + Trenneinschub + 1 leere Zarge (oben). Flugloch zum Schutz gegen aktive Wespen und Räuberei auf Daumenbreite verengt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "wiegen",
+        "menge": "32.6 kg brutto / 16.1 kg netto",
+        "details": "Brutto 32.6 kg (Rohwert 16.3 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 16.1 kg. Reiner Futtervorrat ca. 13.5 kg (sehr stark eingewintert)."
+      }
+    ],
+    "königin_jahr": "2026 (nach Schwarm)",
+    "konfiguration": "1 Brutraum"
+  },
+  "3": {
+    "volk_id": "3",
+    "name": "Gelber Stock",
+    "standort": "Garagen-Dach, Ludwigsfelde",
+    "rasse": "unbekannt",
+    "königin_gezeichnet": "",
+    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_fütterung": "2026-10-04",
+    "besondere_hinweise": "Ableger (26.04. aus Volk 1&2), mit Schwarm von Grün verstärkt",
+    "logs": [
+      {
+        "timestamp": "2026-04-17T07:25:26.519430+00:00",
+        "aktion": "kontrollieren",
+        "menge": "",
+        "details": "Keine Fütterung nötig wegen Kirschblüte. Varroa‑Kontrolle in 2 Tagen (19.04.)."
+      },
+      {
+        "timestamp": "2026-04-20T07:11:32.668Z",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 20.04.2026: Beute (linker Stapel) gelb‑gelb, zwei Zargen, auf Paletten auf Dach. Leere Beute? Flugloch frei, kein Anflug im Bild. Dach nass (Regen). Zustand äußerlich intakt."
+      },
+      {
+        "timestamp": "2026-04-26T12:00:00+02:00",
+        "aktion": "ableger_gebildet",
+        "menge": "4 Rähmchen",
+        "details": "Ableger erfolgreich gegründet. Bestückt mit 1x Futter & 1x Brut aus rotem Stock (Volk 1) sowie 1x Futter & 1x jüngste Brut aus grünem Stock (Volk 2). Volk besteht aktuell nur aus einem Brutraum."
+      },
+      {
+        "timestamp": "2026-04-30T10:00:00+02:00",
+        "aktion": "füttern",
+        "menge": "2 kg Zuckerteig + zuckerbasierte Pollenergänzung",
+        "details": "Notfütterung zur Vorbeugung gegen Verhungern: 2 kg Zuckerteig und Api-Pollenersatz."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "planung",
+        "menge": "",
+        "details": "Kontrolle auf Weiselrichtigkeit (Königin) in ca. 2 Wochen erforderlich."
+      },
+      {
+        "timestamp": "2026-04-30T10:05:00+02:00",
+        "aktion": "todo",
+        "menge": "",
+        "details": "Regelmäßiges Wiegen vergessen, muss zwingend morgen nachgeholt werden."
+      },
+      {
+        "timestamp": "2026-05-01T12:45:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "Varroawindel eingeschoben. Auszählen in 3 Tagen."
+      },
+      {
+        "timestamp": "2026-05-01T12:46:00+02:00",
+        "aktion": "wiegen",
+        "menge": "20 kg",
+        "details": "Gewichtsmessung heute."
+      },
+      {
+        "timestamp": "2026-05-01T12:47:00+02:00",
+        "aktion": "foto_analyse",
+        "menge": "",
+        "details": "Foto vom 01.05.: Die kleine gelbe Beute (Ableger) zeigt deutlich weniger Flugbetrieb, keine Bienen vorlagernd, was normal ist für einen kleinen Ableger."
+      },
+      {
+        "timestamp": "2026-05-04T06:55:51.283647+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "",
+        "details": "2. Windelkontrolle nach 3 Tagen: ca. 10 Milben sichtbar. 0-1 tote Bienen. Viel helles Wachs (starke Bruttätigkeit!). Windel trocken. Keine Ameisen/Wachsmotten. Aktivstes Volk der drei. Nächster Schritt: Öl-Windel für 3 Tage einlegen zur genaueren Zählung."
+      },
+      {
+        "timestamp": "2026-05-23T12:00:00+02:00",
+        "aktion": "verstärkt",
+        "menge": "1 Schwarm von Grün",
+        "details": "Mit dem 1. Schwarm von Volk 2 (Grün) verstärkt. Volk wächst."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "schwarmzellen_brechen",
+        "menge": "",
+        "details": "Schwarmzellen gebrochen, um weiteres Schwärmen zu verhindern."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "drohnenbrut_schneiden",
+        "menge": "",
+        "details": "Drohnenbrut geschnitten (Varroa-Prophylaxe)."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "konfiguration",
+        "menge": "2 Bruträume + 1 Honigraum",
+        "details": "Volk auf 2 Bruträume und 1 Honigraum erweitert (vorher nur 1 Brutraum)."
+      },
+      {
+        "timestamp": "2026-05-30T16:45:05+02:00",
+        "aktion": "wiegen",
+        "menge": "42 kg",
+        "details": "Gewichtsmessung. Zargen: 3 (2 BR + 1 HR). Netto ca. 16,6 kg."
+      },
+      {
+        "timestamp": "2026-05-30T17:14:56+02:00",
+        "aktion": "königin_vermerkt",
+        "menge": "",
+        "details": "Königin dokumentiert: Königin 2026."
+      },
+      {
+        "timestamp": "2026-06-11T19:48:03.824116+02:00",
+        "aktion": "wiegen",
+        "menge": "48 kg",
+        "details": "Reguläre Gewichtsmessung"
+      },
+      {
+        "timestamp": "2026-07-01T17:28:46.685767+02:00",
+        "aktion": "wiegen",
+        "menge": "54 kg",
+        "details": "Wiegen: 54 kg brutto (beide Seiten, je 27 kg pro Seite)"
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "honig_ernte",
+        "menge": "18 kg (gesamt aus 3 Völkern)",
+        "details": "Honig geerntet. Volk 3 (Gelber Stock). Alle 3 Völker auf 1 Brutraum reduziert. Gewicht nach Ernte: 23 kg."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "konfiguration",
+        "menge": "1 Brutraum",
+        "details": "Volk auf 1 Brutraum reduziert (vorher 2 Bruträume + Honigraum). Nach Honigernte eingeengt."
+      },
+      {
+        "timestamp": "2026-07-19T15:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "23 kg",
+        "details": "Gewichtsmessung nach Honigernte und Einengung auf 1 Brutraum: 23 kg."
+      },
+      {
+        "timestamp": "2026-07-23T16:00:00+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "120 ml Ameisensäure (60%)",
+        "details": "Varroa-Behandlung mit Nassenheider-Verdunster gestartet. 120 ml Ameisensäure (60%) in den Verdunster gegeben. Behandlung läuft."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "wiegen",
+        "menge": "25 kg",
+        "details": "Gewicht heute: 25 kg (1 Brutraum)."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "varroa_diagnose",
+        "menge": "⏳ ausstehend",
+        "details": "Einschub entnommen. Auszählung noch nicht erfolgt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "behandlung",
+        "menge": "+125 ml AS nachgefüllt",
+        "details": "125 ml Ameisensäure waren verdampft. Nachgefüllt. Kleinster Verdampfer aufgesetzt."
+      },
+      {
+        "timestamp": "2026-07-29T17:00:00+02:00",
+        "aktion": "beobachtung",
+        "menge": "",
+        "details": "Bienenbart am äußeren Rand (Sammeln tagsüber). Zusätzliche Wassertränke aufgestellt."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "varroa_ende",
+        "menge": "",
+        "details": "Varroa-Behandlung (Ameisensäure 60%) beendet. Aufbau: 1 Brutraum mit Deckel (1 Zarge)."
+      },
+      {
+        "timestamp": "2026-08-02T10:36:08.101258+02:00",
+        "aktion": "wiegen",
+        "menge": "20 kg brutto / 8.0 kg netto",
+        "details": "Brutto 20 kg (Hälfte gemessen ×2). 1 Zarge (Tara 12.0 kg) → Netto 8.0 kg."
+      },
+      {
+        "timestamp": "2026-08-02T19:23:43.556127+02:00",
+        "aktion": "fütterung",
+        "menge": "2 kg",
+        "details": "Anfütterung nach Varroa-Behandlung: 2 kg Apifonda (unten aufgeschnitten, direkt auf Oberträger unter Deckel, ohne Futterzarge)."
+      },
+      {
+        "timestamp": "2026-08-20T20:00",
+        "aktion": "wiegen",
+        "menge": "22 kg brutto / 10 kg netto",
+        "details": "Brutto 22 kg (Hälfte gemessen ×2, Rohwert 11 kg). 1 Zarge (Tara 12.0 kg) → Netto 10 kg."
+      },
+      {
+        "timestamp": "2026-08-20T20:15",
+        "aktion": "fütterung",
+        "menge": "1 kg",
+        "details": "1 Tüte Apifonda (1 kg) — mehr war nicht mehr vorrätig."
+      },
+      {
+        "timestamp": "2026-08-20T20:30",
+        "aktion": "doku",
+        "menge": "",
+        "details": "Nachgetragen (Nutzerangabe): Zugefüttert bei Varroa-Entnahme (02.08.) UND bei Behandlung (Start 23.07.) — jeweils 2 Tüten Apifonda (2 kg) pro Volk."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_kontrolle",
+        "menge": "2-3 Milben/Tag",
+        "details": "Varroa-Einschübe entnommen: pro Volk ca. 2-3 Milben pro Tag (niedriger Befall). Zählbretter entfernt."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "varroa_behandlung",
+        "menge": "",
+        "details": "2. Varroa-Behandlung gestartet: Nassenheider-Verdunster (Ameisensäure). Aufbau: 1 Brutraum + 1 leere Zarge für den Verdunster."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "fütterung",
+        "menge": "",
+        "details": "Futterteig (weiße Beutel) auf den Waben als Reserve während der Ameisensäure-Behandlung (Volk hat zu wenig eingelagert)."
+      },
+      {
+        "timestamp": "2026-08-22T14:49:35+02:00",
+        "aktion": "wiegen",
+        "menge": "25.8 kg brutto / 9.3 kg netto",
+        "details": "Brutto 25.8 kg (Hälfte gemessen ×2, Rohwert 12.9 kg). Aufbau: 1 Brutraum (mit Rähmchen) + 1 LEERE Zarge (ohne Rähmchen, für Nassenheider) + Boden/Deckel. Tara 16,5 kg = 12,0 kg (1 Zarge mit Boden+Deckel) + 4,5 kg (leere Zarge, Schätzung, nicht gewogen). Nassenheider (~0,3 kg) nicht abgezogen. Netto 9.3 kg."
+      },
+      {
+        "timestamp": "2026-09-08T16:31:31.369256+00:00",
+        "aktion": "varroa_diagnose",
+        "menge": "4 Milben",
+        "details": "Varroa-Einschübe entnommen und ausgezählt: 4 Milben nach der 2. Ameisensäure-Behandlung (Start 22.08.)."
+      },
+      {
+        "timestamp": "2026-09-08T16:35:11.109873+00:00",
+        "aktion": "wiegen",
+        "menge": "22.0 kg brutto / 10.0 kg netto",
+        "details": "Brutto 22.0 kg (Rohwert 11.0 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 10.0 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 5.5 kg)."
+      },
+      {
+        "timestamp": "2026-09-17T15:39:25.817933+00:00",
+        "aktion": "wiegen",
+        "menge": "21.4 kg brutto / 9.4 kg netto",
+        "details": "Brutto 21.4 kg (Rohwert 10.7 kg × 2). Bei 1 Zarge (Tara 12.0 kg) → Netto 9.4 kg. (Falls leere Verdunster-Zarge noch aufgesetzt: Tara 16.5 kg → Netto 4.9 kg). Auffütterung (flüssig) für 17.09. angekündigt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "fütterung",
+        "menge": "~9.3 kg",
+        "details": "Futterbehälter leer entnommen. Gesamtmenge von 28 kg Sirup (gleichmäßig auf alle 3 Völker verteilt, ca. 9,3 kg pro Volk) vollständig aufgefressen und abgenommen."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "konfiguration",
+        "menge": "1 BR + 1 leere Zarge",
+        "details": "Aufbau: 1 Brutzarge (unten) + Trenneinschub + 1 leere Zarge (oben). Flugloch zum Schutz gegen aktive Wespen und Räuberei auf Daumenbreite verengt."
+      },
+      {
+        "timestamp": "2026-10-04T16:11:59.016384+00:00",
+        "aktion": "wiegen",
+        "menge": "30.0 kg brutto / 13.5 kg netto",
+        "details": "Brutto 30.0 kg (Rohwert 15.0 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 13.5 kg. Reiner Futtervorrat ca. 11.0 kg (gut eingewintert)."
+      }
+    ],
+    "königin_jahr": "2026",
+    "konfiguration": "1 Brutraum"
+  },
+  "meta": {
+    "qualitaetshinweis": "Der Honig wurde von einem deutschen Landwirt geprüft und die Qualität als sehr gut eingestuft.",
+    "letzte_aktualisierung": "2026-09-17",
+    "tara": {
+      "zarge_mit_raehmchen": 6.2,
+      "eine_zarge_mit_boden_deckel": 12.0,
+      "zwei_zargen_mit_boden_deckel": 19.2,
+      "drei_zargen_mit_boden_deckel": 25.4
+    },
+    "honigernte_2026": "18 kg (19.07.2026)",
+    "varroa_behandlung_1": {
+      "start": "2026-07-23",
+      "mittel": "Ameisensäure 60%",
+      "menge": "120 ml",
+      "verdunster": "Nassenheider",
+      "dauer_empfohlen": "14 Tage",
+      "kontrolle_empfohlen": "2026-07-30",
+      "ende_empfohlen": "2026-08-06",
+      "zweite_behandlung_empfohlen": "2026-08-13",
+      "ende_tatsaechlich": "2026-08-02"
+    },
+    "varroa_behandlung_2": {
+      "start": "2026-08-22",
+      "method": "Nassenheider (Ameisensäure)",
+      "hinweise": "Leere Zarge für Verdunster aufgesetzt; Futterteig-Reserven auf Waben"
     }
+  }
+};
 
-    function renderAll() {
-      const volks = getVolks();
-      const logs = flattenLogs();
-      const meta = DASH_DATA.meta || {};
-      const imk = meta.imkerei || {};
+let DASH_DATA = VOELKER_DATA; // eingebetteter Fallback (Offline / file://)
 
-      // KPIs
-      const treatments = logs.filter(isTreatmentEntry);
-      const latestTs = logs[0] ? fmtDate(logs[0].timestamp) : "–";
-      document.getElementById("kpi-grid").innerHTML = `
-        <div class="kpi"><div class="kpi-label">Aktive Völker</div><div class="kpi-val">${volks.length}</div><div class="kpi-sub">${esc(imk.name || "Imkerei-Bestand")}</div></div>
-        <div class="kpi"><div class="kpi-label">Protokolleinträge</div><div class="kpi-val">${logs.length}</div><div class="kpi-sub">Letzter Eintrag: ${esc(latestTs)}</div></div>
-        <div class="kpi"><div class="kpi-label">Arzneimittel-Einträge</div><div class="kpi-val">${treatments.length}</div><div class="kpi-sub">Für Bestandsbuch (TAMG)</div></div>
-        <div class="kpi"><div class="kpi-label">Honigernte / Hinweis</div><div class="kpi-val" style="font-size:1.1rem;">${esc(meta.honigernte_jahr || meta.honigernte_2026 || "–")}</div><div class="kpi-sub">${esc(imk.beutensystem || "Standard-Beute")}</div></div>
-      `;
+const CATEGORY_MAP = {"fütter": "fuetterung", "zucker": "fuetterung", "futter": "fuetterung", "apifonda": "fuetterung", "varroa": "varroa", "milbe": "varroa", "windel": "varroa", "milchsäure": "varroa", "ameisensäure": "varroa", "königin": "koenigin", "gezeichnet": "koenigin", "weisellos": "koenigin", "weiseln": "koenigin", "wiegen": "wiegen", "gewicht": "wiegen", "kg": "wiegen", "zarge": "konfiguration", "brutraum": "konfiguration", "honigraum": "konfiguration", "erweitert": "konfiguration", "schwarm": "schwarm", "schwarmzelle": "schwarm", "ableger": "ableger", "drohnenbrut": "drohnenbrut", "drohn": "drohnenbrut", "foto": "foto", "bild": "foto", "kontrolle": "kontrolle", "durchsicht": "kontrolle", "besetzt": "kontrolle", "diagnose": "gesundheit", "krank": "gesundheit", "tot": "gesundheit", "ernte": "ernte", "honig": "ernte", "geschleudert": "ernte", "planung": "planung", "todo": "planung", "wetter": "wetter", "temperatur": "wetter", "verstärkt": "ableger", "gebildet": "ableger", "zurück": "schwarm"};
+const CAT_NAMES = {"kontrolle": "Kontrolle", "fuetterung": "Fütterung", "varroa": "Varroa", "koenigin": "Königin", "wiegen": "Wiegen", "konfiguration": "Aufbau", "schwarm": "Schwarmkontrolle", "drohnenbrut": "Drohnenbrut", "ableger": "Ableger", "gesundheit": "Gesundheit", "ernte": "Ernte", "foto": "Dokumentation", "planung": "Planung", "wetter": "Wetter"};
 
-      // Volk Cards
-      document.getElementById("volk-grid").innerHTML = volks.map((v) => {
-        const sorted = [...v.logs].sort((a, b) => String(b.timestamp || "").localeCompare(String(a.timestamp || "")));
-        const lastW = sorted.find((l) => (l.aktion || "").toLowerCase().includes("wieg"));
-        const lastLog = sorted[0];
-        return `
-          <article class="card">
-            <div class="card-head">
-              <div>
-                <h2>Volk ${esc(v.volk_id || v.id)}: ${esc(v.name)}</h2>
-                <div style="font-size:0.82rem;color:var(--muted);">${esc(v.standort || "–")} &middot; ${esc(v.rasse || "–")}</div>
-              </div>
-              <span class="badge">${esc(v.konfiguration || "Aktiv")}</span>
-            </div>
-            <div class="meta-grid">
-              <div><span>Königin</span><strong>${esc(v["königin_gezeichnet"] || v["königin_jahr"] || "–")}</strong></div>
-              <div><span>Letztes Gewicht</span><strong>${esc(lastW ? (lastW.menge || "–") : "–")}</strong></div>
-              <div><span>Letzte Varroa-Beh.</span><strong>${esc(v.letzte_varroa_behandlung || "–")}</strong></div>
-              <div><span>Letzte Fütterung</span><strong>${esc(v["letzte_fütterung"] || "–")}</strong></div>
-            </div>
-            ${v.besondere_hinweise ? `<div style="font-size:0.83rem;color:var(--muted);">${esc(v.besondere_hinweise)}</div>` : ""}
-            <div class="last-note">
-              <strong>Letzter Eintrag (${lastLog ? esc(fmtDate(lastLog.timestamp)) : "–"}):</strong><br/>
-              ${lastLog ? esc(lastLog.details) : "Keine Einträge vorhanden."}
-            </div>
-          </article>
-        `;
-      }).join("");
+// Aktion hat Vorrang: Details dürfen die Kategorie nur ergänzen, nicht überschreiben.
+const ACTION_MAP = {
+    'wiegen': 'wiegen',
+    'kontrollieren': 'kontrolle', 'beobachtung': 'kontrolle',
+    'fütterung': 'fuetterung', 'füttern': 'fuetterung', 'füttern & kontrollieren': 'fuetterung',
+    'varroa_diagnose': 'varroa', 'varroa_behandlung': 'varroa', 'varroa_kontrolle': 'varroa',
+    'varroa_ende': 'varroa', 'windel_analyse': 'varroa',
+    'königin_vermerkt': 'koenigin',
+    'konfiguration': 'konfiguration',
+    'schwarm_abgang': 'schwarm', 'schwarmzellen_brechen': 'schwarm',
+    'ableger_gebildet': 'ableger', 'verstärkt': 'ableger',
+    'drohnenbrut_schneiden': 'drohnenbrut',
+    'foto_analyse': 'foto', 'doku': 'foto',
+    'honig_ernte': 'ernte',
+    'planung': 'planung', 'todo': 'planung'
+};
 
-      // Populate Volk filter
-      const sel = document.getElementById("filterVolk");
-      const prevVal = sel.value;
-      sel.innerHTML = '<option value="">Alle Völker</option>' +
-        volks.map((v) => `<option value="${esc(v.volk_id || v.id)}">Volk ${esc(v.volk_id || v.id)}: ${esc(v.name)}</option>`).join("");
-      sel.value = prevVal;
+const CAT_STYLE = {
+    kontrolle:     { icon: '🔍', color: '#4338ca' },
+    fuetterung:    { icon: '🍯', color: '#b45309' },
+    varroa:        { icon: '🩺', color: '#b91c1c' },
+    koenigin:      { icon: '👑', color: '#6d28d9' },
+    wiegen:        { icon: '⚖️', color: '#047857' },
+    konfiguration: { icon: '🏗️', color: '#1d4ed8' },
+    schwarm:       { icon: '🚫', color: '#c2410c' },
+    drohnenbrut:   { icon: '✂️', color: '#be185d' },
+    ableger:       { icon: '🐝', color: '#0f766e' },
+    gesundheit:    { icon: '💊', color: '#b91c1c' },
+    ernte:         { icon: '🍯', color: '#854d0e' },
+    foto:          { icon: '📸', color: '#6b7280' },
+    planung:       { icon: '📋', color: '#4b5563' },
+    wetter:        { icon: '🌤️', color: '#0369a1' }
+};
 
-      renderChronik();
-      renderBestandsbuch(treatments, imk);
+function getCat(aktion, details) {
+    const a = (aktion || '').trim().toLowerCase();
+    if (ACTION_MAP[a]) return ACTION_MAP[a];
+    // Fallback: Stichwortsuche über Aktion + Details (wie bisher)
+    const text = (a + ' ' + (details || '')).toLowerCase();
+    for (const [kw, cat] of Object.entries(CATEGORY_MAP)) {
+        if (text.includes(kw)) return cat;
     }
+    return 'kontrolle';
+}
 
-    function renderChronik() {
-      const fVolk = document.getElementById("filterVolk").value;
-      const fCat = document.getElementById("filterCat").value;
-      const fQ = document.getElementById("filterSearch").value.trim().toLowerCase();
+function formatDate(ts) {
+    try { const d = new Date(ts); if (isNaN(d.getTime())) return ts.substr(0,16).replace('T',' ');
+        return d.toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}); }
+    catch(e) { return ts; }
+}
 
-      const rows = flattenLogs().filter((r) => {
-        if (fVolk && String(r.volk_id) !== fVolk) return false;
-        if (fCat && classify(r.aktion, r.details) !== fCat) return false;
-        if (fQ && !(`${r.aktion} ${r.menge} ${r.details} ${r.volk_name}`.toLowerCase().includes(fQ))) return false;
-        return true;
-      });
+function escapeCSV(v) { if(!v) return ''; return '"'+String(v).replace(/"/g,'""')+'"'; }
 
-      document.getElementById("chronik-body").innerHTML = rows.length
-        ? rows.map((r) => {
-            const cat = classify(r.aktion, r.details);
-            const cls = cat === "varroa" ? "act-varroa" : cat === "futter" ? "act-futter" : cat === "gewicht" ? "act-gewicht" : "";
-            return `<tr>
-              <td style="white-space:nowrap;">${esc(fmtDateTime(r.timestamp))}</td>
-              <td style="white-space:nowrap;"><strong>${esc(r.volk_name)}</strong></td>
-              <td><span class="act-pill ${cls}">${esc(r.aktion)}</span></td>
-              <td>${esc(r.menge || "–")}</td>
-              <td>${esc(r.details)}</td>
-            </tr>`;
-          }).join("")
-        : '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:1.5rem;">Keine passenden Einträge gefunden.</td></tr>';
+function flattenLogs() {
+    let rows = [];
+    for (const [id, v] of Object.entries(DASH_DATA)) {
+        if (id === 'meta') continue;
+        for (const log of (v.logs||[])) {
+            rows.push({
+                volk_name: v.name||('Volk '+id),
+                timestamp: log.timestamp||'',
+                aktion: log.aktion||'',
+                menge: log.menge||'',
+                details: log.details||'',
+                kategorie: CAT_NAMES[getCat(log.aktion||'',log.details||'')]||'Sonstiges'
+            });
+        }
     }
+    rows.sort((a,b) => a.timestamp.localeCompare(b.timestamp));
+    return rows;
+}
 
-    function renderBestandsbuch(treatments, imk) {
-      document.getElementById("stammdaten-box").innerHTML = `
-        <h2>Bestandsbuch über die Anwendung von Tierarzneimitteln (TAMG)</h2>
-        <div class="stamm-grid">
-          <div><span>Imkerei / Betrieb</span><strong>${esc(imk.name || "– (in meta.imkerei pflegen)")}</strong></div>
-          <div><span>Tierhalter / Verantwortlich</span><strong>${esc(imk.inhaber || "–")}</strong></div>
-          <div><span>Registriernummer (Veterinäramt)</span><strong>${esc(imk.registriernummer || "–")}</strong></div>
-          <div><span>Hauptstandort</span><strong>${esc(imk.hauptstandort || "–")}</strong></div>
-        </div>
-      `;
-
-      document.getElementById("bestandsbuch-body").innerHTML = treatments.length
-        ? treatments.map((t) => {
-            const a = t.arzneimittel || {};
-            const start = fmtDate(t.timestamp);
-            const ende = a.zeitraum_ende ? " bis " + fmtDate(a.zeitraum_ende) : "";
-            return `<tr>
-              <td style="white-space:nowrap;">${esc(start + ende)}</td>
-              <td><strong>Volk ${esc(t.volk_id)} (${esc(t.volk_name)})</strong><br/><span style="color:var(--muted);font-size:0.8rem;">${esc(t.standort)}</span></td>
-              <td>${esc(a.mittel || t.menge || "siehe Details")}</td>
-              <td><code>${esc(a.charge || "[Charge nachtragen]")}</code></td>
-              <td>${esc(a.menge || t.menge || "–")}${a.anwendung ? "<br/><span style='color:var(--muted);font-size:0.8rem;'>" + esc(a.anwendung) + "</span>" : ""}${!a.mittel ? "<br/><span style='color:var(--muted);font-size:0.8rem;'>" + esc(t.details) + "</span>" : ""}</td>
-              <td>${esc(a.wartezeit || "0 Tage (nach Honigernte)")}</td>
-              <td>${esc(a.anwender || imk.inhaber || "–")}</td>
-            </tr>`;
-          }).join("")
-        : '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:1.5rem;">Noch keine Arzneimittel-Behandlungen erfasst.</td></tr>';
+function downloadCSV() {
+    const rows = flattenLogs();
+    const bom = '\uFEFF';
+    let csv = bom + 'Datum;Uhrzeit;Volk;Kategorie;Aktion;Menge;Details\n';
+    for (const r of rows) {
+        const ts = formatDate(r.timestamp);
+        const [date, time] = ts.split(' ');
+        csv += [date, time||'', r.volk_name, r.kategorie, r.aktion.replace(/_/g,' '), r.menge, r.details].map(escapeCSV).join(';') + '\n';
     }
+    const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'bienen-protokoll-komplett.csv'; a.click(); URL.revokeObjectURL(a.href);
+}
 
-    function printBestandsbuch() {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "bestandsbuch"));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === "tab-bestandsbuch"));
-      window.print();
+function downloadTXT() {
+    const rows = flattenLogs();
+    let txt = '══════════════════════════════════════════════\n';
+    txt += '  BIENEN-PROTOKOLL – Lückenlose Dokumentation\n';
+    txt += '  Imker: Michael Estel, Ludwigsfelde\n';
+    txt += '  Stand: '+new Date().toLocaleDateString('de-DE')+'\n';
+    txt += '  Einträge: '+rows.length+'\n';
+    txt += '══════════════════════════════════════════════\n\n';
+    let lastDate = '';
+    for (const r of rows) {
+        const ts = formatDate(r.timestamp);
+        const [day, time] = ts.split(' ');
+        if (day !== lastDate) { txt += '\n═══ '+day+' ═══\n'; lastDate = day; }
+        txt += '\n['+(time||'')+'] '+r.volk_name+' ['+r.kategorie+'] – '+r.aktion.replace(/_/g,' ').toUpperCase();
+        if (r.menge) txt += ' ('+r.menge+')';
+        if (r.details) txt += '\n   '+r.details;
+        txt += '\n';
     }
+    const blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = 'bienen-protokoll-'+new Date().toISOString().substr(0,10)+'.txt'; a.click(); URL.revokeObjectURL(a.href);
+}
 
-    function downloadJSON() {
-      const blob = new Blob([JSON.stringify(DASH_DATA, null, 2)], { type: "application/json;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "voelker.json";
-      a.click();
+/* ── Rendering (Daten aus DASH_DATA) ─────────────────────────── */
+const CHRONICLE_LIMIT = 80;
+
+function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function allVolks() {
+    return Object.entries(DASH_DATA)
+        .filter(([id]) => id !== 'meta')
+        .sort((a, b) => (parseInt(a[0], 10) || 0) - (parseInt(b[0], 10) || 0));
+}
+
+function parseWeight(menge) {
+    if (!menge) return { brutto: null, netto: null };
+    const m = String(menge);
+    const b = m.match(/(\d[\d.,]*)\s*kg\s+brutto/i);
+    const n = m.match(/(\d[\d.,]*)\s*kg\s+netto/i);
+    if (!b && !n) {
+        const any = m.match(/(\d[\d.,]*)\s*kg/i);
+        return { brutto: any ? any[1] : null, netto: null };
     }
+    return { brutto: b ? b[1] : null, netto: n ? n[1] : null };
+}
 
-    function downloadCSV() {
-      const q = (v) => '"' + String(v ?? "").replace(/"/g, '""') + '"';
-      const header = ["Datum", "Volk_ID", "Volk", "Standort", "Aktion", "Menge", "Details"].join(";");
-      const lines = flattenLogs().map((r) => [r.timestamp, r.volk_id, r.volk_name, r.standort, r.aktion, r.menge, r.details].map(q).join(";"));
-      const blob = new Blob(["\uFEFF" + [header, ...lines].join("\r\n")], { type: "text/csv;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "imkerei_protokoll.csv";
-      a.click();
+function latestWiegung(v) {
+    const logs = (v.logs || []).filter(l => l.aktion === 'wiegen' && parseWeight(l.menge).brutto);
+    return logs.length ? logs[logs.length - 1] : null;
+}
+
+function lastLogDate(v, aktion) {
+    const logs = (v.logs || []).filter(l => l.aktion === aktion && l.timestamp);
+    return logs.length ? logs[logs.length - 1].timestamp.slice(0, 10) : null;
+}
+
+function lastKonfig(v) {
+    const logs = (v.logs || []).filter(l => l.aktion === 'konfiguration' && l.menge);
+    return logs.length ? logs[logs.length - 1].menge : (v.konfiguration || '—');
+}
+
+function latestTimestamp() {
+    let latest = '';
+    for (const [id, v] of Object.entries(DASH_DATA)) {
+        if (id === 'meta') continue;
+        for (const l of (v.logs || [])) {
+            if (l.timestamp && l.timestamp > latest) latest = l.timestamp;
+        }
     }
+    return latest;
+}
 
-    function loadJsonFile(file) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+function fmtShort(ts) { // 04.10.26 16:11
+    if (!ts) return '';
+    try {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return String(ts).slice(0, 16).replace('T', ' ');
+        return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: '2-digit' }) + ' ' + d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return String(ts); }
+}
+
+function fmtLong(ts) { // 04.10.2026
+    if (!ts) return '';
+    try {
+        const d = new Date(ts);
+        if (isNaN(d.getTime())) return String(ts).slice(0, 10);
+        return d.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    } catch (e) { return String(ts).slice(0, 10); }
+}
+
+function renderAll() {
+    const volks = allVolks();
+    const totalLogs = volks.reduce((s, [, v]) => s + (v.logs || []).length, 0);
+    const stand = fmtLong(latestTimestamp());
+
+    document.getElementById('dash-subtitle').textContent = 'Stand ' + stand + ' — ' + volks.length + ' Völker, ' + totalLogs + ' Protokolle';
+    document.getElementById('dash-footer').textContent = 'Imker‑Begleiter via Hermes Agent | Daten: voelker.json | Stand ' + stand + ' | ' + totalLogs + ' Protokolle';
+
+    // Stat-Cards
+    let stats = '<div class="stat-card"><h3>Beuten</h3><div class="stat-value">' + volks.length + '</div></div>';
+    for (const [id, v] of volks) {
+        const w = latestWiegung(v);
+        const p = parseWeight(w ? w.menge : '');
+        stats += '<div class="stat-card"><h3>' + esc(v.name || ('Volk ' + id)) + '</h3>';
+        stats += '<div class="stat-value">' + esc(p.brutto || '—') + ' kg</div>';
+        if (p.netto) stats += '<small style="color:#6b7280">Netto ' + esc(p.netto) + ' kg</small>';
+        stats += '</div>';
+    }
+    document.getElementById('dash-stats').innerHTML = stats;
+
+    // Tabelle
+    const badges = [
+        ['🍯', '#b45309', '#f59e0b20', (v) => v.letzte_fütterung || lastLogDate(v, 'fütterung')],
+        ['🩺', '#b91c1c', '#ef444420', (v) => v.letzte_varroa_behandlung || lastLogDate(v, 'varroa_behandlung')],
+        ['🚫', '#c2410c', '#f9731620', (v) => lastLogDate(v, 'schwarmzellen_brechen')],
+        ['🔍', '#4338ca', '#6366f120', (v) => lastLogDate(v, 'beobachtung')],
+        ['👑', '#6d28d9', '#8b5cf620', (v) => lastLogDate(v, 'königin_vermerkt')]
+    ];
+    let rows = '';
+    for (const [id, v] of volks) {
+        const w = latestWiegung(v);
+        const p = parseWeight(w ? w.menge : '');
+        const nettoNum = p.netto ? parseFloat(String(p.netto).replace(',', '.')) : null;
+        const kgCls = nettoNum === null ? 'kg-ok' : (nettoNum >= 12 ? 'kg-ok' : (nettoNum >= 6 ? 'kg-warn' : 'kg-crit'));
+        rows += '<tr>';
+        rows += '<td><span class="volk-id">' + esc(id) + '</span></td>';
+        rows += '<td><span class="volk-name">' + esc(v.name || ('Volk ' + id)) + '</span><br><small style="color:#6b7280">' + esc(v.standort || '') + '</small></td>';
+        rows += '<td>';
+        if (p.brutto) {
+            rows += '<span class="' + kgCls + '">' + esc(p.brutto) + ' kg</span><br><small style="color:#6b7280">Netto ' + esc(p.netto || '—') + ' kg</small>';
+        } else {
+            rows += '—';
+        }
+        rows += '</td>';
+        rows += '<td>' + esc(lastKonfig(v)) + '</td>';
+        rows += '<td style="font-weight:600">' + esc(v.königin_jahr || '—') + '</td>';
+        rows += '<td><div class="qstats">';
+        for (const [icon, color, bg, fn] of badges) {
+            const d = fn(v);
+            if (d) rows += '<span class="qstat" style="background:' + bg + ';color:' + color + '">' + icon + ' ' + esc(d) + '</span> ';
+        }
+        rows += '</div></td>';
+        rows += '<td style="max-width:200px">' + esc(v.besondere_hinweise || '') + '</td>';
+        rows += '</tr>';
+    }
+    document.getElementById('volk-tbody').innerHTML = rows;
+
+    // Chronik (neueste CHRONICLE_LIMIT)
+    const list = [];
+    for (const [id, v] of volks) {
+        for (const l of (v.logs || [])) {
+            list.push({
+                ts: l.timestamp || '', volk: v.name || ('Volk ' + id),
+                aktion: l.aktion || '', menge: l.menge || '', details: l.details || '',
+                cat: getCat(l.aktion || '', l.details || '')
+            });
+        }
+    }
+    list.sort((a, b) => ((new Date(b.ts)).getTime() || 0) - ((new Date(a.ts)).getTime() || 0));
+    const shown = list.slice(0, CHRONICLE_LIMIT);
+    let chron = '';
+    for (const e of shown) {
+        const st = CAT_STYLE[e.cat] || { icon: '📋', color: '#4b5563' };
+        chron += '<div class="ch-entry"><div class="ch-icon">' + st.icon + '</div><div class="ch-body">';
+        chron += '<span class="ch-meta">' + esc(fmtShort(e.ts)) + '</span> ';
+        chron += '<span class="ch-volk" style="color:' + st.color + '">│ ' + esc(e.volk) + '</span> ';
+        chron += '<span class="ch-action" style="color:' + st.color + '">– ' + esc(e.aktion.replace(/_/g, ' ')) + '</span> ';
+        if (e.menge) chron += '<span style="font-size:0.8rem;color:#6b7280">(' + esc(e.menge) + ')</span>';
+        if (e.details) chron += '<div class="ch-detail">' + esc(e.details) + '</div>';
+        chron += '</div></div>';
+    }
+    const rest = list.length - shown.length;
+    if (rest > 0) chron += '<p style="text-align:center;color:#6b7280">… und ' + rest + ' weitere Einträge (komplett im CSV-Download)</p>';
+    document.getElementById('chronicle-list').innerHTML = chron;
+
+    // Legende
+    const legendOrder = ['kontrolle', 'fuetterung', 'varroa', 'koenigin', 'wiegen', 'konfiguration', 'schwarm', 'drohnenbrut', 'ableger', 'gesundheit', 'ernte', 'foto', 'planung', 'wetter'];
+    const legendNames = {
+        kontrolle: 'Kontrolle', fuetterung: 'Fütterung', varroa: 'Varroa', koenigin: 'Königin',
+        wiegen: 'Wiegen', konfiguration: 'Aufbau', schwarm: 'Schwarmkontrolle', drohnenbrut: 'Drohnenbrut',
+        ableger: 'Ableger', gesundheit: 'Gesundheit', ernte: 'Ernte', foto: 'Dokumentation',
+        planung: 'Planung', wetter: 'Wetter'
+    };
+    let leg = '';
+    for (const c of legendOrder) {
+        const st = CAT_STYLE[c];
+        if (!st) continue;
+        leg += '<span class="leg-item" style="background:' + st.color + '15;color:' + st.color + '">' + st.icon + ' ' + legendNames[c] + '</span>';
+    }
+    document.getElementById('dash-legend').innerHTML = leg;
+
+    renderBestandsbuch();
+}
+
+/* ── Bestandsbuch (TAMG) ────────────────────────────────────────────────── */
+function isTreatmentEntry(l) {
+    if (l && l.arzneimittel) return true;
+    const a = ((l && l.aktion) || '').toLowerCase();
+    return a === 'varroa_behandlung' || a === 'behandlung';
+}
+
+function guessMittel(l) {
+    const t = ((l.menge || '') + ' ' + (l.details || ''));
+    const m = t.match(/(Ameisensäure|Oxalsäure|Milchsäure|Thymovar|Bayvarol|Oxuvar|Apifonda)/i);
+    return m ? m[1] : '';
+}
+
+function renderBestandsbuch() {
+    const box = document.getElementById('bestandsbuch-body');
+    if (!box) return;
+    const imk = (DASH_DATA.meta && DASH_DATA.meta.imkerei) || {};
+
+    document.getElementById('stammdaten-box').innerHTML =
+        '<div><span>Imkerei / Betrieb</span><strong>' + esc(imk.name || '– (in meta.imkerei pflegen)') + '</strong></div>' +
+        '<div><span>Tierhalter / Verantwortlich</span><strong>' + esc(imk.inhaber || '–') + '</strong></div>' +
+        '<div><span>Registriernummer (Veterinäramt)</span><strong>' + esc(imk.registriernummer || '–') + '</strong></div>' +
+        '<div><span>Hauptstandort</span><strong>' + esc(imk.hauptstandort || '–') + '</strong></div>';
+
+    const rows = [];
+    for (const [id, v] of allVolks()) {
+        for (const l of (v.logs || [])) {
+            if (!isTreatmentEntry(l)) continue;
+            rows.push({ id: id, volk: v, log: l });
+        }
+    }
+    rows.sort((a, b) => String(b.log.timestamp || '').localeCompare(String(a.log.timestamp || '')));
+
+    box.innerHTML = rows.length ? rows.map(function (r) {
+        const l = r.log, a = l.arzneimittel || {};
+        const datum = fmtLong(l.timestamp);
+        const ende = a.zeitraum_ende ? ' bis ' + fmtLong(a.zeitraum_ende) : '';
+        const mittel = a.mittel || guessMittel(l) || l.menge || 'siehe Details';
+        const menge = a.menge || l.menge || '–';
+        const anwendung = a.anwendung || 'Nassenheider-Verdunster';
+        const wartezeit = a.wartezeit || (guessMittel(l) ? '0 Tage (nach Honigernte)' : '–');
+        return '<tr>' +
+            '<td style="white-space:nowrap">' + esc(datum + ende) + '</td>' +
+            '<td><strong>Volk ' + esc(r.id) + '</strong><br><small style="color:#6b7280">' + esc(r.volk.name || '') + ' · ' + esc(r.volk.standort || '') + '</small></td>' +
+            '<td>' + esc(mittel) + '</td>' +
+            '<td><code>' + esc(a.charge || '[Charge nachtragen]') + '</code></td>' +
+            '<td>' + esc(menge) + '<br><small style="color:#6b7280">' + esc(anwendung) + '</small></td>' +
+            '<td>' + esc(wartezeit) + '</td>' +
+            '<td>' + esc(a.anwender || imk.inhaber || '–') + '</td>' +
+            '</tr>';
+    }).join('') : '<tr><td colspan="7" style="text-align:center;color:#6b7280;padding:20px">Noch keine Arzneimittel-Behandlungen erfasst.</td></tr>';
+}
+
+function printBestandsbuch() {
+    renderBestandsbuch();
+    window.print();
+}
+
+function downloadJSON() {
+    const blob = new Blob([JSON.stringify(DASH_DATA, null, 2)], { type: 'application/json;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'voelker.json';
+    a.click();
+}
+
+function loadJsonFile(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () {
         try {
-          DASH_DATA = JSON.parse(reader.result);
-          document.getElementById("dataSourcePill").textContent = "Lokal geladen: " + file.name;
-          renderAll();
+            const data = JSON.parse(reader.result);
+            if (!data || typeof data !== 'object') throw new Error('kein Objekt');
+            DASH_DATA = data;
+            const pill = document.getElementById('dataSourcePill');
+            if (pill) pill.textContent = 'Lokal geladen: ' + file.name;
+            renderAll();
         } catch (e) {
-          alert("Die Datei ist kein gültiges JSON: " + e.message);
+            alert('Die Datei ist kein gültiges JSON: ' + e.message);
         }
-      };
-      reader.readAsText(file, "utf-8");
+    };
+    reader.readAsText(file, 'utf-8');
+}
+
+(function wireDataControls() {
+    function ready() {
+        const input = document.getElementById('jsonFileInput');
+        if (input) input.addEventListener('change', function (e) { loadJsonFile(e.target.files[0]); });
+        const dz = document.getElementById('dropbar');
+        if (dz) {
+            dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('dragover'); });
+            dz.addEventListener('dragleave', function () { dz.classList.remove('dragover'); });
+            dz.addEventListener('drop', function (e) {
+                e.preventDefault(); dz.classList.remove('dragover');
+                if (e.dataTransfer && e.dataTransfer.files.length) loadJsonFile(e.dataTransfer.files[0]);
+            });
+        }
     }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
+    else ready();
+})();
 
-    // Event listeners
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
-    });
-    ["filterVolk", "filterCat", "filterSearch"].forEach((id) => {
-      document.getElementById(id).addEventListener("input", renderChronik);
-    });
-    document.getElementById("jsonFileInput").addEventListener("change", (e) => loadJsonFile(e.target.files[0]));
-
-    const dz = document.getElementById("dropzone");
-    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
-    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
-    dz.addEventListener("drop", (e) => { e.preventDefault(); dz.classList.remove("dragover"); loadJsonFile(e.dataTransfer.files[0]); });
-
-    // Initial load (Demo voelker.json)
-    async function init() {
-      try {
-        const res = await fetch("voelker.json", { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        DASH_DATA = await res.json();
-        document.getElementById("dataSourcePill").textContent = "Demo-Daten (voelker.json)";
-        renderAll();
-      } catch (e) {
-        document.getElementById("dataSourcePill").textContent = "Offline – bitte eigene voelker.json laden";
-        renderAll();
-      }
+/* ── Datenquelle: voelker.json zur Laufzeit, eingebetteter Stand als Fallback ── */
+async function initDashboard() {
+    const pill = document.getElementById('dataSourcePill');
+    try {
+        const res = await fetch('voelker.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (data && typeof data === 'object') DASH_DATA = data;
+        if (pill) pill.textContent = 'Live: voelker.json';
+    } catch (e) {
+        // Offline oder file:// (fetch nicht möglich): eingebetteter Stand wird verwendet.
+        console.warn('[Dashboard] voelker.json nicht ladbar, Fallback-Daten aktiv:', e && e.message);
+        if (pill) pill.textContent = 'Offline – eingebetteter Stand';
     }
-    init();
-  </script>
-</body>
-</html>
+    renderAll();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDashboard);
+} else {
+    initDashboard();
+}
+</script>
+</body></html>
