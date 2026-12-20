@@ -323,6 +323,13 @@
           "wartezeit": "0 Tage",
           "anwender": "Michael Estel"
         }
+      },
+      {
+        "timestamp": "2026-12-20T15:08:00+01:00",
+        "aktion": "wiegen",
+        "menge": "26.0 kg brutto / 9.5 kg netto",
+        "details": "Brutto 26.0 kg (Rohwert 13.0 kg × 2, an der hinteren Hälfte an einer Seite gewogen – roter Stock). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge 3.0 kg + Liebig Zwischenboden II 1.5 kg) → Netto 9.5 kg. Reiner Futtervorrat ca. 7.0 kg (abzüglich ~2,5 kg Biomasse/Wabenwerk) – Winter/Futterreserve kontrollieren.",
+        "quelle": "sprachnachricht"
       }
     ],
     "königin_jahr": "2025",
@@ -664,6 +671,13 @@
           "wartezeit": "0 Tage",
           "anwender": "Michael Estel"
         }
+      },
+      {
+        "timestamp": "2026-12-20T15:08:00+01:00",
+        "aktion": "wiegen",
+        "menge": "28.0 kg brutto / 11.5 kg netto",
+        "details": "Brutto 28.0 kg (Rohwert 14.0 kg × 2, an der hinteren Hälfte an einer Seite gewogen – grüner Stock). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge 3.0 kg + Liebig Zwischenboden II 1.5 kg) → Netto 11.5 kg. Reiner Futtervorrat ca. 9.0 kg (abzüglich ~2,5 kg Biomasse/Wabenwerk) – Winter/Futterreserve kontrollieren.",
+        "quelle": "sprachnachricht"
       }
     ],
     "königin_jahr": "2026 (nach Schwarm)",
@@ -945,6 +959,13 @@
           "wartezeit": "0 Tage",
           "anwender": "Michael Estel"
         }
+      },
+      {
+        "timestamp": "2026-12-20T15:08:00+01:00",
+        "aktion": "wiegen",
+        "menge": "26.0 kg brutto / 9.5 kg netto",
+        "details": "Brutto 26.0 kg (Rohwert 13.0 kg × 2, an der hinteren Hälfte an einer Seite gewogen – gelber Stock). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge 3.0 kg + Liebig Zwischenboden II 1.5 kg) → Netto 9.5 kg. Reiner Futtervorrat ca. 7.0 kg (abzüglich ~2,5 kg Biomasse/Wabenwerk) – Winter/Futterreserve kontrollieren.",
+        "quelle": "sprachnachricht"
       }
     ],
     "königin_jahr": "2026",
