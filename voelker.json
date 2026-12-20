@@ -2,10 +2,10 @@
   "1": {
     "volk_id": "1",
     "name": "Roter Stock",
-    "standort": "Garagen-Dach, Ludwigsfelde",
+    "standort": "Garten",
     "rasse": "Carnica",
     "königin_gezeichnet": "2025-05",
-    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_varroa_behandlung": "2026-12-19",
     "letzte_fütterung": "2026-10-04",
     "besondere_hinweise": "",
     "logs": [
@@ -308,6 +308,21 @@
         "aktion": "wiegen",
         "menge": "31.0 kg brutto / 14.5 kg netto",
         "details": "Brutto 31.0 kg (Rohwert 15.5 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 14.5 kg. Reiner Futtervorrat ca. 12.0 kg (optimal eingewintert)."
+      },
+      {
+        "timestamp": "2026-12-19",
+        "aktion": "varroa_behandlung",
+        "menge": "2 g",
+        "details": "Winterbehandlung brutfreies Volk: Oxalsäure verdampft (Sublimation, 2 g). Windel zur Erfolgskontrolle eingelegt – Auszählung nach 10 Tagen (29.12.2026).",
+        "quelle": "sprachnachricht",
+        "arzneimittel": {
+          "mittel": "Oxalsäure (Verdampfpulver)",
+          "charge": "[Charge nachtragen]",
+          "menge": "2 g",
+          "anwendung": "Verdampfen (Sublimation)",
+          "wartezeit": "0 Tage",
+          "anwender": "Michael Estel"
+        }
       }
     ],
     "königin_jahr": "2025",
@@ -316,10 +331,10 @@
   "2": {
     "volk_id": "2",
     "name": "Grüner Stock",
-    "standort": "Garagen-Dach, Ludwigsfelde",
+    "standort": "Garten",
     "rasse": "Buckfast",
     "königin_gezeichnet": "2025-07",
-    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_varroa_behandlung": "2026-12-19",
     "letzte_fütterung": "2026-10-04",
     "besondere_hinweise": "2x geschwärmt, 1x zurückgekommen",
     "logs": [
@@ -634,6 +649,21 @@
         "aktion": "wiegen",
         "menge": "32.6 kg brutto / 16.1 kg netto",
         "details": "Brutto 32.6 kg (Rohwert 16.3 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 16.1 kg. Reiner Futtervorrat ca. 13.5 kg (sehr stark eingewintert)."
+      },
+      {
+        "timestamp": "2026-12-19",
+        "aktion": "varroa_behandlung",
+        "menge": "2 g",
+        "details": "Winterbehandlung brutfreies Volk: Oxalsäure verdampft (Sublimation, 2 g). Windel zur Erfolgskontrolle eingelegt – Auszählung nach 10 Tagen (29.12.2026).",
+        "quelle": "sprachnachricht",
+        "arzneimittel": {
+          "mittel": "Oxalsäure (Verdampfpulver)",
+          "charge": "[Charge nachtragen]",
+          "menge": "2 g",
+          "anwendung": "Verdampfen (Sublimation)",
+          "wartezeit": "0 Tage",
+          "anwender": "Michael Estel"
+        }
       }
     ],
     "königin_jahr": "2026 (nach Schwarm)",
@@ -642,10 +672,10 @@
   "3": {
     "volk_id": "3",
     "name": "Gelber Stock",
-    "standort": "Garagen-Dach, Ludwigsfelde",
+    "standort": "Garten",
     "rasse": "unbekannt",
     "königin_gezeichnet": "",
-    "letzte_varroa_behandlung": "2026-09-08",
+    "letzte_varroa_behandlung": "2026-12-19",
     "letzte_fütterung": "2026-10-04",
     "besondere_hinweise": "Ableger (26.04. aus Volk 1&2), mit Schwarm von Grün verstärkt",
     "logs": [
@@ -900,6 +930,21 @@
         "aktion": "wiegen",
         "menge": "30.0 kg brutto / 13.5 kg netto",
         "details": "Brutto 30.0 kg (Rohwert 15.0 kg × 2 an einem Rand gemessen). Tara 16.5 kg (1 BR 12.0 kg + leere Zarge & Trenner 4.5 kg) → Netto 13.5 kg. Reiner Futtervorrat ca. 11.0 kg (gut eingewintert)."
+      },
+      {
+        "timestamp": "2026-12-19",
+        "aktion": "varroa_behandlung",
+        "menge": "2 g",
+        "details": "Winterbehandlung brutfreies Volk: Oxalsäure verdampft (Sublimation, 2 g). Windel zur Erfolgskontrolle eingelegt – Auszählung nach 10 Tagen (29.12.2026).",
+        "quelle": "sprachnachricht",
+        "arzneimittel": {
+          "mittel": "Oxalsäure (Verdampfpulver)",
+          "charge": "[Charge nachtragen]",
+          "menge": "2 g",
+          "anwendung": "Verdampfen (Sublimation)",
+          "wartezeit": "0 Tage",
+          "anwender": "Michael Estel"
+        }
       }
     ],
     "königin_jahr": "2026",
@@ -907,12 +952,16 @@
   },
   "meta": {
     "qualitaetshinweis": "Der Honig wurde von einem deutschen Landwirt geprüft und die Qualität als sehr gut eingestuft.",
-    "letzte_aktualisierung": "2026-09-17",
+    "letzte_aktualisierung": "2026-12-20",
     "tara": {
       "zarge_mit_raehmchen": 6.2,
       "eine_zarge_mit_boden_deckel": 12.0,
       "zwei_zargen_mit_boden_deckel": 19.2,
-      "drei_zargen_mit_boden_deckel": 25.4
+      "drei_zargen_mit_boden_deckel": 25.4,
+      "leere_zarge": 3.0,
+      "zwischenboden_liebig_ii": 1.5,
+      "tara_aktuell": 16.5,
+      "tara_hinweis": "16,5 kg = 12,0 (1 BR DN) + 3,0 (leere Zarge) + 1,5 (Liebig Zwischenboden II); Stand 20.12.2026"
     },
     "honigernte_2026": "18 kg (19.07.2026)",
     "varroa_behandlung_1": {
