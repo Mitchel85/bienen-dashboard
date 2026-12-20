@@ -55,15 +55,6 @@ tr:hover { background: #fffbeb; }
 .legend { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
 .leg-item { font-size: 0.75rem; padding: 3px 10px; border-radius: 12px; background: #f3f4f6; display: flex; align-items: center; gap: 4px; }
 
-/* Datenquelle / Tankdeckel-Prinzip */
-.dropbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-  background: #fff; border: 2px dashed #cbd5e1; border-radius: 12px; padding: 12px 18px; margin-bottom: 18px;
-  font-size: 0.85rem; color: #4b5563; transition: border-color .15s, background .15s; }
-.dropbar.dragover { border-color: #047857; background: #ecfdf5; color: #065f46; }
-.dropbar strong { color: #1f2937; }
-.status-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-  background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; white-space: nowrap; }
-
 /* Bestandsbuch (TAMG) */
 .bestaetigung { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #b45309;
   border-radius: 8px; padding: 10px 14px; font-size: 0.83rem; color: #78350f; margin-bottom: 14px; }
@@ -75,7 +66,7 @@ table.bb { min-width: 760px; font-size: 0.82rem; }
 table.bb td { vertical-align: top; }
 
 @media print {
-  .btn-group, .dropbar, .stats, .table-hint, #dash-legend, .no-print { display: none !important; }
+  .btn-group, .stats, .table-hint, #dash-legend, .no-print { display: none !important; }
   body { background: #fff; padding: 0; }
   .card { box-shadow: none; border: 1px solid #94a3b8; page-break-inside: auto; }
   .bestandsbuch-hidden { display: block !important; }
@@ -96,17 +87,10 @@ footer { text-align: center; margin-top: 30px; color: #6b7280; font-size: 0.8rem
     <div class="btn-group">
         <button class="btn btn-csv" onclick="downloadCSV()">📥 CSV (Excel)</button>
         <button class="btn btn-txt" onclick="downloadTXT()">📝 Text-Bericht</button>
-        <label class="btn btn-json" for="jsonFileInput" style="display:inline-block">📂 Eigene voelker.json laden</label>
-        <input id="jsonFileInput" type="file" accept=".json,application/json" style="display:none">
         <button class="btn btn-json" onclick="downloadJSON()">💾 JSON speichern</button>
         <button class="btn btn-txt" onclick="printBestandsbuch()">🖨️ Bestandsbuch (TAMG)</button>
     </div>
 </header>
-
-<div class="dropbar" id="dropbar">
-    <div><strong>Tankdeckel-Prinzip:</strong> Eigene <code>voelker.json</code> hierher ziehen (oder oben laden). Die Datei bleibt auf dem Gerät — nichts wird übertragen oder hochgeladen.</div>
-    <span class="status-pill" id="dataSourcePill">Datenquelle wird geprüft …</span>
-</div>
 
 <div class="stats" id="dash-stats"></div>
 <div class="card" id="card-volksuebersicht">
@@ -1496,55 +1480,16 @@ function downloadJSON() {
     a.click();
 }
 
-function loadJsonFile(file) {
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function () {
-        try {
-            const data = JSON.parse(reader.result);
-            if (!data || typeof data !== 'object') throw new Error('kein Objekt');
-            DASH_DATA = data;
-            const pill = document.getElementById('dataSourcePill');
-            if (pill) pill.textContent = 'Lokal geladen: ' + file.name;
-            renderAll();
-        } catch (e) {
-            alert('Die Datei ist kein gültiges JSON: ' + e.message);
-        }
-    };
-    reader.readAsText(file, 'utf-8');
-}
-
-(function wireDataControls() {
-    function ready() {
-        const input = document.getElementById('jsonFileInput');
-        if (input) input.addEventListener('change', function (e) { loadJsonFile(e.target.files[0]); });
-        const dz = document.getElementById('dropbar');
-        if (dz) {
-            dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('dragover'); });
-            dz.addEventListener('dragleave', function () { dz.classList.remove('dragover'); });
-            dz.addEventListener('drop', function (e) {
-                e.preventDefault(); dz.classList.remove('dragover');
-                if (e.dataTransfer && e.dataTransfer.files.length) loadJsonFile(e.dataTransfer.files[0]);
-            });
-        }
-    }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
-    else ready();
-})();
-
 /* ── Datenquelle: voelker.json zur Laufzeit, eingebetteter Stand als Fallback ── */
 async function initDashboard() {
-    const pill = document.getElementById('dataSourcePill');
     try {
         const res = await fetch('voelker.json', { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data && typeof data === 'object') DASH_DATA = data;
-        if (pill) pill.textContent = 'Live: voelker.json';
     } catch (e) {
         // Offline oder file:// (fetch nicht möglich): eingebetteter Stand wird verwendet.
         console.warn('[Dashboard] voelker.json nicht ladbar, Fallback-Daten aktiv:', e && e.message);
-        if (pill) pill.textContent = 'Offline – eingebetteter Stand';
     }
     renderAll();
 }
