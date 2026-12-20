@@ -23,13 +23,6 @@ Eine Datei, kein Server, keine externen Skripte.
 - **Datenquelle** – lädt `voelker.json` zur Laufzeit; ist das nicht möglich
   (`file://`, offline), greift der eingebettete Stand
 
-### Tankdeckel-Prinzip
-
-Der Button **📂 Eigene voelker.json laden** (oder Drag & Drop auf die gestrichelte
-Leiste) liest eine lokale Datei im Browser. Nichts wird übertragen, nichts hochgeladen.
-Die Statusanzeige oben rechts zeigt die Quelle: `Live: voelker.json`,
-`Offline – eingebetteter Stand` oder `Lokal geladen: <Datei>`.
-
 ---
 
 ## 2. Der Imker-Skill für KI-Agenten (`skill/`)
